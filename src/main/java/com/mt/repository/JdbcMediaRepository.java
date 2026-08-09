@@ -4,11 +4,13 @@ import com.mt.model.Media;
 import com.mt.model.MediaStatus;
 import com.mt.model.MediaType;
 
-import java.sql.Connection;
+import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class JdbcMediaRepository implements MediaRepository {
+
     private Connection connection;
     public JdbcMediaRepository(Connection connection) {
         this.connection = connection;
@@ -16,27 +18,128 @@ public class JdbcMediaRepository implements MediaRepository {
 
     @Override
     public Media save(Media media) {
-        return null;
+        String sql = """
+                INSERT INTO medias (title, media_type, media_status, added_at, completed_at) VALUES (?, ?, ?, ?, ?)
+                """;
+
+        try (PreparedStatement st = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            st.setString(1, media.getTitle());
+
+            st.setString(2, media.getMediaType().name());
+
+            st.setString(3, media.getStatus().name());
+
+            //st.setTimestamp(3, new Timestamp(System.currentTimeMillis()));
+            st.setTimestamp(4, Timestamp.valueOf(media.getAddedAt()));
+
+            if (media.getCompletedAt() != null) {
+                st.setTimestamp(5, Timestamp.valueOf(media.getCompletedAt()));
+            } else {
+                st.setNull(5, java.sql.Types.TIMESTAMP);
+            }
+
+            int affectedRows = st.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new SQLException("Failed to add media. No rows affected.");
+            }
+
+            try (ResultSet generatedKeys = st.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    media.setMediaId(generatedKeys.getLong(1));
+                } else {
+                    throw new SQLException("Failed to add media. No Media Id obtained");
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to save media! " + e.getMessage());
+        }
+
+        return media;
     }
 
     @Override
-    public Optional<Media> findById(long id) {
-        return Optional.empty();
+    public Optional<Media> findById(long mediaId) {
+        String sql = "SELECT * FROM medias WHERE id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, mediaId);
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapRowtoMedia(rs));
+                }
+            }
+
+            return Optional.empty();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find media by id! " + e.getMessage());
+        }
     }
 
     @Override
     public List<Media> findAll() {
-        return List.of();
+        String sql = "SELECT * FROM medias";
+        ArrayList<Media> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRowtoMedia(rs));
+                }
+            }
+
+            return list;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find medias! " + e.getMessage());
+        }
     }
 
     @Override
     public List<Media> findByMediaType(MediaType mediaType) {
-        return List.of();
+        String sql = "SELECT * FROM medias WHERE media_type = ?";
+        ArrayList<Media> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, mediaType.name());
+
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRowtoMedia(rs));
+                }
+            }
+
+            return list;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find medias by media type! " + e.getMessage());
+        }
     }
 
     @Override
     public List<Media> findByStatus(MediaStatus mediaStatus) {
-        return List.of();
+        String sql = "SELECT * FROM medias WHERE media_status = ?";
+        ArrayList<Media> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, mediaStatus.name());
+
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRowtoMedia(rs));
+                }
+            }
+
+            return list;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find medias by media status! " + e.getMessage());
+        }
     }
 
     @Override
@@ -62,5 +165,9 @@ public class JdbcMediaRepository implements MediaRepository {
     @Override
     public boolean existsByMediaType(MediaType mediaType) {
         return false;
+    }
+
+    private Media mapRowtoMedia(ResultSet rs) throws SQLException {
+        return null;
     }
 }

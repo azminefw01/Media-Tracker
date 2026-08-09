@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Media {
-    private long  id;
+    private Long id;
     private String title;
     private MediaType mediaType;
     private LocalDateTime addedAt;
@@ -26,11 +26,11 @@ public class Media {
         this.status = MediaStatus.TODO;
     }
 
-    public long getId() {
+    public Long getMediaId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setMediaId(long id) {
         this.id = id;
     }
 
