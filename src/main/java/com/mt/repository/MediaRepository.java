@@ -22,9 +22,9 @@ public interface MediaRepository {
 
     Media update(Media media);
 
-    boolean delete(long id);
+    boolean deleteById(long id);
 
-    boolean delete(Media media);
+    boolean deleteByMedia(Media media);
 
     boolean existsById(long id);
 

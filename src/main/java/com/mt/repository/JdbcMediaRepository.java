@@ -148,12 +148,12 @@ public class JdbcMediaRepository implements MediaRepository {
     }
 
     @Override
-    public boolean delete(long id) {
+    public boolean deleteById(long id) {
         return false;
     }
 
     @Override
-    public boolean delete(Media media) {
+    public boolean deleteByMedia(Media media) {
         return false;
     }
 
