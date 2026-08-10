@@ -5,6 +5,7 @@ import com.mt.model.MediaStatus;
 import com.mt.model.MediaType;
 
 import java.sql.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -144,30 +145,116 @@ public class JdbcMediaRepository implements MediaRepository {
 
     @Override
     public Media update(Media media) {
-        return null;
+        String sql = """
+                UPDATE medias
+                title = ?, media_type = ?, media_status = ?, added_at = ?, completed_at = ? where id =?
+                """;
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, media.getTitle());
+            st.setString(2, media.getMediaType().name());
+            st.setString(3, media.getStatus().name());
+            st.setTimestamp(4, Timestamp.valueOf(media.getAddedAt()));
+
+            if (media.getCompletedAt() != null) {
+                st.setTimestamp(5, Timestamp.valueOf(media.getCompletedAt()));
+            } else {
+                st.setNull(5, java.sql.Types.TIMESTAMP);
+            }
+
+            st.setLong(6, media.getMediaId());
+
+            int affectedRows = st.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new SQLException("Failed to update media. No rows affected.");
+            }
+
+            return media;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to update media! " + e.getMessage());
+        }
     }
 
     @Override
     public boolean deleteById(long id) {
-        return false;
+        String sql = "DELETE FROM medias WHERE id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+
+            st.setLong(1, id);
+            return st.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to delete media by id! " + e.getMessage());
+        }
     }
 
     @Override
     public boolean deleteByMedia(Media media) {
-        return false;
+        String sql = "DELETE FROM medias WHERE id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, media.getMediaId());
+
+            return st.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to delete media! " + e.getMessage());
+        }
     }
 
     @Override
     public boolean existsById(long id) {
-        return false;
+        String sql = "SELECT * FROM medias WHERE id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, id);
+
+            try (ResultSet rs = st.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find media by id! " + e.getMessage());
+        }
     }
 
     @Override
     public boolean existsByMediaType(MediaType mediaType) {
-        return false;
+        String sql = "SELECT * FROM medias WHERE media_type = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, mediaType.name());
+
+            try (ResultSet rs = st.executeQuery()) {
+                return rs.next();
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find media by media type! " + e.getMessage());
+        }
     }
 
+
+
     private Media mapRowtoMedia(ResultSet rs) throws SQLException {
-        return null;
+        Long id = rs.getLong("id");
+        String title = rs.getString("title");
+        MediaType mediaType = MediaType.valueOf(rs.getString("media_type"));
+        MediaStatus mediaStatus = MediaStatus.valueOf(rs.getString("media_status"));
+        Timestamp addedAt = rs.getTimestamp("added_at");
+        Timestamp completedAt = rs.getTimestamp("completed_at");
+
+        Media media = new Media (
+                id,
+                title,
+                mediaType,
+                addedAt != null ? addedAt.toLocalDateTime() : null,
+                completedAt != null ? completedAt.toLocalDateTime() : null,
+                mediaStatus
+        );
+
+        return media;
     }
 }

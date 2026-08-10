@@ -18,12 +18,13 @@ public class Media {
         this.status = MediaStatus.TODO;
     }
 
-    public Media(long id, String title, MediaType mediaType) {
+    public Media(long id, String title, MediaType mediaType, LocalDateTime addedAt, LocalDateTime completedAt, MediaStatus status) {
         this.id = id;
         this.title = title;
         this.mediaType = mediaType;
-        this.addedAt = LocalDateTime.now();
-        this.status = MediaStatus.TODO;
+        this.addedAt = addedAt;
+        this.completedAt = completedAt;
+        this.status = status;
     }
 
     public Long getMediaId() {
