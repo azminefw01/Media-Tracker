@@ -2,43 +2,74 @@ package com.mt.service;
 
 import com.mt.model.Media;
 import com.mt.model.MediaType;
+import com.mt.model.MediaStatus;
+import com.mt.repository.MediaRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public class MediaServiceLogic implements MediaService {
+    private MediaRepository mediaRepository;
 
-    @Override
-    public Media createMedia(String title, MediaType mediaType) {
-        return null;
+    public MediaServiceLogic (MediaRepository mediaRepository) {
+        this.mediaRepository = mediaRepository;
     }
 
     @Override
-    public Media findMediaById(long Id) {
-        return null;
+    public Media createMedia(String title, MediaType mediaType) {
+        Media media = new Media(title, mediaType);
+
+        return  mediaRepository.save(media);
+    }
+
+    @Override
+    public Optional<Media> findMediaById(Long mediaId) {
+        return mediaRepository.findById(mediaId);
     }
 
     @Override
     public List<Media> findAllMedia() {
-        return List.of();
+        return mediaRepository.findAll();
     }
 
     @Override
     public List<Media> findAllMediaByMediaType(MediaType mediaType) {
-        return List.of();
+        return mediaRepository.findByMediaType(mediaType);
     }
 
     @Override
-    public boolean deleteMediaById(long Id) {
-        return false;
+    public boolean deleteMediaById(Long mediaId) {
+        if (!mediaRepository.existsById(mediaId)) {
+            return false;
+        }
+
+        return mediaRepository.deleteById(mediaId);
     }
 
     @Override
     public boolean deleteByMedia(Media media) {
-        return false;
+        if (!mediaRepository.existsById(media.getMediaId())) {
+            return false;
+        }
+
+        return mediaRepository.deleteByMedia(media);
     }
 
     @Override
     public Media updateMedia(Media media) {
-        return null;
+        if (media.getMediaId() == null) {
+            throw new IllegalArgumentException("Medai ID cannot be null while updating");
+        }
+
+        if (!mediaRepository.existsById(media.getMediaId())) {
+            throw new IllegalArgumentException("Media with ID " + media.getMediaId() + " does not exist");
+        }
+
+        return mediaRepository.update(media);
+    }
+
+    @Override
+    public List<Media> findAllByMediaStatus(MediaStatus mediaStatus) {
+        return mediaRepository.findByStatus(mediaStatus);
     }
 }
