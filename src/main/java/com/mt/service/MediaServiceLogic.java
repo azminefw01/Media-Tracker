@@ -58,7 +58,7 @@ public class MediaServiceLogic implements MediaService {
     @Override
     public Media updateMedia(Media media) {
         if (media.getMediaId() == null) {
-            throw new IllegalArgumentException("Medai ID cannot be null while updating");
+            throw new IllegalArgumentException("Media ID cannot be null while updating");
         }
 
         if (!mediaRepository.existsById(media.getMediaId())) {
