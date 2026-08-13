@@ -59,7 +59,7 @@ public class JdbcUserRepository implements UserRepository {
     public User update(User user) {
         String sql = """
                 UPDATE users
-                username = ?, password = ?, email = ?, updated_at = ? WHERE user_id = ?
+                username = ?, password_hash = ?, email = ?, updated_at = ? WHERE user_id = ?
                 """;
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
@@ -143,7 +143,23 @@ public class JdbcUserRepository implements UserRepository {
         return false;
     }
 
-    private User mapRowtoUser (ResultSet resultSet){
-        return null;
+    private User mapRowToUser (ResultSet resultSet) throws SQLException{
+        Long userId = resultSet.getLong("user_id");
+        String username = resultSet.getString("username");
+        String password = resultSet.getString("password_hash");
+        String email = resultSet.getString("email");
+        Timestamp createdAt = resultSet.getTimestamp("created_at");
+        Timestamp updatedAt = resultSet.getTimestamp("updated_at");
+
+        User user = new User(
+          userId,
+          username,
+          password,
+          email,
+          createdAt != null ? createdAt.toLocalDateTime() : null,
+          updatedAt != null ? updatedAt.toLocalDateTime() : null
+        );
+
+        return user;
     }
 }
