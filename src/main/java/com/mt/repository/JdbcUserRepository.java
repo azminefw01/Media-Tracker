@@ -3,7 +3,9 @@ package com.mt.repository;
 import com.mt.model.User;
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class JdbcUserRepository implements UserRepository {
     private Connection connection;
@@ -55,21 +57,79 @@ public class JdbcUserRepository implements UserRepository {
 
     @Override
     public User update(User user) {
-        return null;
+        String sql = """
+                UPDATE users
+                username = ?, password = ?, email = ?, updated_at = ? WHERE user_id = ?
+                """;
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+
+            st.setString(1, user.getUsername());
+
+            st.setString(2, user.getPassword());
+
+            st.setString(3, user.getEmail());
+
+            st.setTimestamp(4, java.sql.Timestamp.valueOf(user.getUpdatedAt()));
+
+            st.setLong(5, user.getUserId());
+
+            int affectedRows = st.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new RuntimeException("Updating user " + user.getUserId() + " failed");
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to update user " + user.getUserId() + " " + e.getMessage());
+        }
+
+        return user;
     }
 
     @Override
     public List<User> findAll() {
-        return List.of();
+        String sql = "SELECT * FROM users";
+
+        List<User> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRowtoUser(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to fetch all users from database " + e.getMessage());
+        }
+
+        return list;
     }
 
     @Override
-    public User findById(int userId) {
-        return null;
+    public Optional<User> findById(Long userId) {
+        String sql = "SELECT * FROM users WHERE user_id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, userId);
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapRowtoUser(rs));
+                }
+            }
+
+            return Optional.empty();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to fetch user " + userId + " from database " + e.getMessage());
+        }
     }
 
     @Override
-    public boolean deleteById(int userId) {
+    public boolean deleteById(Long userId) {
         return false;
     }
 
@@ -81,5 +141,9 @@ public class JdbcUserRepository implements UserRepository {
     @Override
     public boolean existsById(int userId) {
         return false;
+    }
+
+    private User mapRowtoUser (ResultSet resultSet){
+        return null;
     }
 }
