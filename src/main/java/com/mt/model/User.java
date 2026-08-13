@@ -7,23 +7,23 @@ public class User {
     private Long userId;
     private String username;
     private String email;
-    private String password;
+    private String passwordHash;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public User (String username, String email, String password) {
+    public User (String username, String email, String passwordHash) {
         this.username = username;
         this.email = email;
-        this.password = password;
+        this.passwordHash = passwordHash;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
 
-    public User (Long userId, String username, String email, String password, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public User (Long userId, String username, String email, String passwordHash, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.userId = userId;
         this.username = Objects.requireNonNull(username, "Username cannot be null");
         this.email = Objects.requireNonNull(email, "Email cannot be null");
-        this.password = Objects.requireNonNull(password, "Passowrd cannot be null");
+        this.passwordHash = Objects.requireNonNull(passwordHash, "Passowrd cannot be null");
         //this.createdAt = createdAt != null ? createdAt : LocalDateTime.now();
         //this.updatedAt = updatedAt != null ? updatedAt : LocalDateTime.now();
         this.createdAt = Objects.requireNonNull(createdAt, "CreatedAt cannot be null");
@@ -54,12 +54,12 @@ public class User {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 
     public LocalDateTime getCreatedAt() {

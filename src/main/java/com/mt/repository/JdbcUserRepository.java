@@ -23,7 +23,7 @@ public class JdbcUserRepository implements UserRepository {
         try (PreparedStatement st = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
 
             st.setString(1, user.getUsername());
-            st.setString(2, user.getPassword());
+            st.setString(2, user.getPasswordHash());
             st.setString(3, user.getEmail());
 
             st.setTimestamp(4, java.sql.Timestamp.valueOf(user.getCreatedAt()));
@@ -59,14 +59,14 @@ public class JdbcUserRepository implements UserRepository {
     public User update(User user) {
         String sql = """
                 UPDATE users
-                username = ?, password_hash = ?, email = ?, updated_at = ? WHERE user_id = ?
+                SET username = ?, password_hash = ?, email = ?, updated_at = ? WHERE user_id = ?
                 """;
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
 
             st.setString(1, user.getUsername());
 
-            st.setString(2, user.getPassword());
+            st.setString(2, user.getPasswordHash());
 
             st.setString(3, user.getEmail());
 
@@ -144,7 +144,7 @@ public class JdbcUserRepository implements UserRepository {
 
     @Override
     public boolean deleteByUser(User user) {
-        String sql = "DELETE FROM users WHERE usre_id = ?";
+        String sql = "DELETE FROM users WHERE user_id = ?";
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
             st.setLong(1, user.getUserId());
@@ -167,8 +167,8 @@ public class JdbcUserRepository implements UserRepository {
         User user = new User(
           userId,
           username,
-          password,
           email,
+          password,
           createdAt != null ? createdAt.toLocalDateTime() : null,
           updatedAt != null ? updatedAt.toLocalDateTime() : null
         );
