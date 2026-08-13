@@ -16,15 +16,18 @@ public class User {
         this.email = email;
         this.password = password;
         this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
     public User (Long userId, String username, String email, String password, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.userId = userId;
-        this.username = username;
-        this.email = email;
-        this.password = password;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
+        this.username = Objects.requireNonNull(username, "Username cannot be null");
+        this.email = Objects.requireNonNull(email, "Email cannot be null");
+        this.password = Objects.requireNonNull(password, "Passowrd cannot be null");
+        //this.createdAt = createdAt != null ? createdAt : LocalDateTime.now();
+        //this.updatedAt = updatedAt != null ? updatedAt : LocalDateTime.now();
+        this.createdAt = Objects.requireNonNull(createdAt, "CreatedAt cannot be null");
+        this.updatedAt = Objects.requireNonNull(updatedAt,  "UpdatedAt cannot be null");
     }
 
     public Long getUserId() {
