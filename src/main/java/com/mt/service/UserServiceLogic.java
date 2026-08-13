@@ -25,30 +25,62 @@ public class UserServiceLogic implements UserService {
 
     @Override
     public User updateUser (User user) {
-        if (user.getUsername().isBlank() || user.getEmail().isBlank() || user.getPasswordHash().isBlank() || user.getUserId() == null) {
-            throw new IllegalArgumentException("Error! user does not exist");
-        } else {
-            return userRepository.update(user);
+        if (user.getUsername().isBlank() || user.getEmail().isBlank() || user.getPasswordHash().isBlank()) {
+            throw new IllegalArgumentException("Username or email or password cannot be blank");
         }
+
+        if (user.getUserId() == null) {
+            throw new IllegalArgumentException(user.getUserId() + " cannot be null");
+        }
+
+        if (!userRepository.existsById(user.getUserId())) {
+            throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
+        }
+
+        return userRepository.update(user);
     }
 
     @Override
     public Optional<User> findUserById(Long userId) {
-        return Optional.empty();
+        return userRepository.findById(userId);
     }
 
     @Override
     public List<User> findAllUsers() {
-        return List.of();
+        return userRepository.findAll();
     }
 
     @Override
     public boolean deleteUserById(Long userId) {
-        return false;
+//        if (!userRepository.existsById(userId)) {
+//            throw new IllegalArgumentException("Failed to delete user with ID " + userId);
+//        } else {
+//            return userRepository.deleteById(userId);
+//        }
+
+        boolean deleted = userRepository.deleteById(userId);
+
+        if (!deleted) {
+            throw new IllegalArgumentException("User with ID " + userId + " does not exist");
+        }
+
+        return true;
     }
 
     @Override
     public boolean deleteByUser(User user) {
-        return false;
+//        if (!userRepository.existsById(user.getUserId())) {
+//            throw new IllegalArgumentException("Failed to delete user  " + user.getUsername());
+//        } else {
+//            return userRepository.deleteByUser(user);
+//        }
+
+        boolean deleted = userRepository.deleteByUser(user);
+
+        if (!deleted) {
+            throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
+        }
+
+        return true;
     }
 }
