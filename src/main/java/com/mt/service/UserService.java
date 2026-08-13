@@ -4,18 +4,19 @@ import com.mt.model.User;
 import com.mt.repository.UserRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface UserService {
 
-    User create (User user);
+    User createUser (User user);
 
-    User update (User user);
+    User updateUser (User user);
 
-    User findById(Long userId);
+    Optional<User> findUserById(Long userId);
 
-    List<User> findAll();
+    List<User> findAllUsers();
 
-    boolean  deleteById(Long userId);
+    boolean  deleteUserById(Long userId);
 
     boolean deleteByUser(User user);
 }

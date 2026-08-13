@@ -18,4 +18,6 @@ public interface UserRepository {
     boolean deleteById(Long userId);
 
     boolean deleteByUser(User user);
+
+    boolean existsById(Long userId);
 }

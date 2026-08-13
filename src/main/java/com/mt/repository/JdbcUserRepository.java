@@ -156,6 +156,26 @@ public class JdbcUserRepository implements UserRepository {
         }
     }
 
+    @Override
+    public boolean existsById(Long userId) {
+        String sql = "SELECT * FROM users WHERE user_id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, userId);
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return true;
+                }
+
+                return false;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("User with the it " + userId + " doesn't exist " + e.getMessage());
+        }
+    }
+
     private User mapRowToUser (ResultSet resultSet) throws SQLException{
         Long userId = resultSet.getLong("user_id");
         String username = resultSet.getString("username");
