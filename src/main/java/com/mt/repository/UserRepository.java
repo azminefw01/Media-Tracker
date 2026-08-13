@@ -3,6 +3,7 @@ package com.mt.repository;
 import com.mt.model.User;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface UserRepository {
 
@@ -12,9 +13,9 @@ public interface UserRepository {
 
     List<User> findAll();
 
-    User findById(int userId);
+    Optional<User> findById(Long userId);
 
-    boolean deleteById(int userId);
+    boolean deleteById(Long userId);
 
     boolean deleteByUser(User user);
 
