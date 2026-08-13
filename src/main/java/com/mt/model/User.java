@@ -8,22 +8,22 @@ public class User {
     private String username;
     private String email;
     private String password;
-    private LocalDateTime addedAt;
+    private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
     public User (String username, String email, String password) {
         this.username = username;
         this.email = email;
         this.password = password;
-        this.addedAt = LocalDateTime.now();
+        this.createdAt = LocalDateTime.now();
     }
 
-    public User (Long userId, String username, String email, String password,  LocalDateTime addedAt, LocalDateTime updatedAt) {
+    public User (Long userId, String username, String email, String password, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.userId = userId;
         this.username = username;
         this.email = email;
         this.password = password;
-        this.addedAt = addedAt;
+        this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
 
@@ -59,12 +59,12 @@ public class User {
         this.password = password;
     }
 
-    public LocalDateTime getAddedAt() {
-        return addedAt;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public void setAddedAt(LocalDateTime addedAt) {
-        this.addedAt = addedAt;
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 
     public LocalDateTime getUpdatedAt() {
