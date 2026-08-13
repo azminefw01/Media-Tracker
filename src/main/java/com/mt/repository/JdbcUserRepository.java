@@ -130,17 +130,30 @@ public class JdbcUserRepository implements UserRepository {
 
     @Override
     public boolean deleteById(Long userId) {
-        return false;
+        String sql = "DELETE FROM users WHERE user_id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, userId);
+
+            return st.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to delete user " + userId + " from database " + e.getMessage());
+        }
     }
 
     @Override
     public boolean deleteByUser(User user) {
-        return false;
-    }
+        String sql = "DELETE FROM users WHERE usre_id = ?";
 
-    @Override
-    public boolean existsById(int userId) {
-        return false;
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, user.getUserId());
+
+            return st.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to delete user " + user.getUsername() + " from database " + e.getMessage());
+        }
     }
 
     private User mapRowToUser (ResultSet resultSet) throws SQLException{
