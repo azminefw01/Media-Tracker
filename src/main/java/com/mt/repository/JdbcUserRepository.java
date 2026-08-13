@@ -97,7 +97,7 @@ public class JdbcUserRepository implements UserRepository {
 
             try (ResultSet rs = st.executeQuery()) {
                 while (rs.next()) {
-                    list.add(mapRowtoUser(rs));
+                    list.add(mapRowToUser(rs));
                 }
             }
 
@@ -117,7 +117,7 @@ public class JdbcUserRepository implements UserRepository {
 
             try (ResultSet rs = st.executeQuery()) {
                 if (rs.next()) {
-                    return Optional.of(mapRowtoUser(rs));
+                    return Optional.of(mapRowToUser(rs));
                 }
             }
 
