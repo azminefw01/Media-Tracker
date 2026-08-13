@@ -69,18 +69,15 @@ public class UserServiceLogic implements UserService {
 
     @Override
     public boolean deleteByUser(User user) {
-//        if (!userRepository.existsById(user.getUserId())) {
-//            throw new IllegalArgumentException("Failed to delete user  " + user.getUsername());
-//        } else {
-//            return userRepository.deleteByUser(user);
-//        }
-
-        boolean deleted = userRepository.deleteByUser(user);
-
-        if (!deleted) {
-            throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
+        if (user == null || user.getUserId() == null) {
+            throw new IllegalArgumentException("Invalid user");
         }
 
-        return true;
+        if (!userRepository.existsById(user.getUserId())) {
+            throw new IllegalArgumentException("Failed to delete user  " + user.getUsername());
+        } else {
+            return userRepository.deleteByUser(user);
+        }
+
     }
 }
