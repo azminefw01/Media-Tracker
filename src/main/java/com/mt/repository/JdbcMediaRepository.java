@@ -20,7 +20,7 @@ public class JdbcMediaRepository implements MediaRepository {
     @Override
     public Media save(Media media) {
         String sql = """
-                INSERT INTO medias (user_id, title, media_type, media_status, added_at, completed_at) VALUES (?, ?, ?, ?, ?)
+                INSERT INTO medias (user_id, title, media_type, media_status, added_at, completed_at) VALUES (?, ?, ?, ?, ?, ?)
                 """;
 
         try (PreparedStatement st = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
