@@ -4,12 +4,13 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Media {
-    private Long id;
+    private Long mediaId;
     private String title;
     private MediaType mediaType;
     private LocalDateTime addedAt;
     private LocalDateTime completedAt;
     private MediaStatus status;
+    private Long userId;
 
     public Media(String title, MediaType mediaType) {
         this.title = title;
@@ -18,8 +19,8 @@ public class Media {
         this.status = MediaStatus.TODO;
     }
 
-    public Media(long id, String title, MediaType mediaType, LocalDateTime addedAt, LocalDateTime completedAt, MediaStatus status) {
-        this.id = id;
+    public Media(long mediaId, String title, MediaType mediaType, LocalDateTime addedAt, LocalDateTime completedAt, MediaStatus status) {
+        this.mediaId = mediaId;
         this.title = title;
         this.mediaType = mediaType;
         this.addedAt = addedAt;
@@ -28,11 +29,11 @@ public class Media {
     }
 
     public Long getMediaId() {
-        return id;
+        return mediaId;
     }
 
-    public void setMediaId(long id) {
-        this.id = id;
+    public void setMediaId(long mediaId) {
+        this.mediaId = mediaId;
     }
 
     public String getTitle() {
@@ -75,16 +76,20 @@ public class Media {
         this.status = status;
     }
 
+    public Long getUserId() { return userId;}
+
+    public void setUserId(Long userId) { this.userId = userId;}
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Media media = (Media) o;
-        return id == media.id;
+        return mediaId == media.mediaId;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(id);
+        return Objects.hashCode(mediaId);
     }
 }
 
