@@ -2,8 +2,9 @@ package com.mt.model;
 
 public enum MediaStatus {
     TODO,
-    PLAYING,
+    IN_PROGRESS,
     PAUSED,
-    STOPPED,
-    COMPLETED;
+    DROPPED,
+    COMPLETED,
+    BACKLOG;
 }

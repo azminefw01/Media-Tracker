@@ -5,5 +5,6 @@ public enum MediaType {
     GAME,
     ANIME,
     SERIES,
-    BOOK;
+    BOOK,
+    COMICS;
 }
