@@ -159,7 +159,7 @@ public class JdbcMediaRepository implements MediaRepository {
         try (PreparedStatement st = connection.prepareStatement(sql)) {
 
             if (media.getUserId() != null) {
-                st.setLong(1, media.getMediaId());
+                st.setLong(1, media.getUserId());
             } else {
                 st.setNull(1, Types.BIGINT);
             }
@@ -269,7 +269,7 @@ public class JdbcMediaRepository implements MediaRepository {
         );
 
         Long userIdValue = rs.getLong("user_id");
-        if (userIdValue != null) {
+        if (!rs.wasNull()) {
             media.setUserId(userIdValue);
         }
 
