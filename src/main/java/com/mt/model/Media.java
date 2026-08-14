@@ -91,5 +91,18 @@ public class Media {
     public int hashCode() {
         return Objects.hashCode(mediaId);
     }
+
+    @Override
+    public String toString() {
+        return "Media{" +
+                "mediaId=" + mediaId +
+                ", title='" + title + '\'' +
+                ", mediaType=" + mediaType +
+                ", addedAt=" + addedAt +
+                ", completedAt=" + completedAt +
+                ", status=" + status +
+                ", userId=" + userId +
+                '}';
+    }
 }
 
