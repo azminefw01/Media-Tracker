@@ -13,8 +13,8 @@ public class UserController {
         this.userService = userService;
     }
 
-    public User createUser(User user) {
-        return userService.createUser(user);
+    public User createUser(String username, String email, String passwordHash) {
+        return userService.createUser(username, email, passwordHash);
     }
 
     public User updateUser(User user) {

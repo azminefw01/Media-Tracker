@@ -15,10 +15,11 @@ public class UserServiceLogic implements UserService {
     }
 
     @Override
-    public User createUser (User user) {
-        if (user.getUsername().isBlank() || user.getEmail().isBlank() || user.getPasswordHash().isBlank()) {
+    public User createUser (String username, String email, String passwordHash) {
+        if (username.isBlank() || email.isBlank() || passwordHash.isBlank()) {
             throw new IllegalArgumentException("Username or email or password cannot be blank");
         } else {
+            User user = new User (username, email, passwordHash);
             return userRepository.save(user);
         }
     }

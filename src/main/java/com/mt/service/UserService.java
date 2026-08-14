@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface UserService {
 
-    User createUser (User user);
+    User createUser (String username, String email, String passwordHash);
 
     User updateUser (User user);
 

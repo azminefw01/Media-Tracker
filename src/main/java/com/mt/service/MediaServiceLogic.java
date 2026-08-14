@@ -17,9 +17,13 @@ public class MediaServiceLogic implements MediaService {
 
     @Override
     public Media createMedia(String title, MediaType mediaType) {
-        Media media = new Media(title, mediaType);
+        if (title.isBlank() || mediaType == null) {
+            throw new IllegalArgumentException("Title or mediaType is required");
+        } else {
+            Media media = new Media(title, mediaType);
 
-        return  mediaRepository.save(media);
+            return mediaRepository.save(media);
+        }
     }
 
     @Override
