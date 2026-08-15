@@ -249,7 +249,30 @@ public class JdbcMediaRepository implements MediaRepository {
         }
     }
 
+    @Override
+    public List<Media> findMediaByUser(Long userId) {
+        String sql = "SELECT * FROM medias WHERE user_id = ?";
+        List<Media> list = new ArrayList<>();
 
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            if (userId != null) {
+                st.setLong(1, userId);
+            } else {
+                throw new IllegalArgumentException("User id is null!");
+            }
+
+            try (ResultSet rs = st.executeQuery()) {
+                while(rs.next()) {
+                    list.add(mapRowtoMedia(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find medias by user! " + e.getMessage());
+        }
+
+        return list;
+    }
 
     private Media mapRowtoMedia(ResultSet rs) throws SQLException {
         Long mediaId = rs.getLong("media_id");

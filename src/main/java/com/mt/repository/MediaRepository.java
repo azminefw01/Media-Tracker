@@ -29,4 +29,6 @@ public interface MediaRepository {
     boolean existsById(long id);
 
     boolean existsByMediaType(MediaType mediaType);
+
+    List<Media> findMediaByUser(Long userId);
 }
