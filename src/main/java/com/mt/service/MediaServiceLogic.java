@@ -85,4 +85,13 @@ public class MediaServiceLogic implements MediaService {
             return mediaRepository.findMediaByUser(userId);
         }
     }
+
+    @Override
+    public List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus) {
+        if (mediaType == null || mediaStatus == null) {
+            throw new IllegalArgumentException("No media in type " + mediaType + " or in status " + mediaStatus);
+        } else {
+            return mediaRepository.findMediaByTypeAndStatus(mediaType, mediaStatus);
+        }
+    }
 }

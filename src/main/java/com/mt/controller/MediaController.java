@@ -50,4 +50,8 @@ public class MediaController {
     public List<Media> findAllMediaByUser(Long userId) {
         return mediaServiceLogic.findAllMediaByUser(userId);
     }
+
+    public List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus) {
+        return mediaServiceLogic.findMediaByTypeAndStatus(mediaType, mediaStatus);
+    }
 }

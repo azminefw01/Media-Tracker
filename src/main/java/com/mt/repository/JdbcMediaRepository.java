@@ -274,6 +274,26 @@ public class JdbcMediaRepository implements MediaRepository {
         return list;
     }
 
+    public List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus) {
+        String sql = "SELECT * FROM medias WHERE media_type = ? AND media_status = ?";
+        List<Media> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, mediaType.name());
+            st.setString(2, mediaStatus.name());
+
+            try (ResultSet rs = st.executeQuery()) {
+                while(rs.next()) {
+                    list.add(mapRowtoMedia(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find medias by type and status! " + e.getMessage());
+        }
+
+        return list;
+    }
+
     private Media mapRowtoMedia(ResultSet rs) throws SQLException {
         Long mediaId = rs.getLong("media_id");
         String title = rs.getString("title");
