@@ -25,4 +25,6 @@ public interface MediaService {
     Media updateMedia(Media media);
 
     List<Media> findAllByMediaStatus(MediaStatus mediaStatus);
+
+    List<Media> findAllMediaByUser(Long userId);
 }

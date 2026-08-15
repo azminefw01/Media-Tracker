@@ -76,4 +76,13 @@ public class MediaServiceLogic implements MediaService {
     public List<Media> findAllByMediaStatus(MediaStatus mediaStatus) {
         return mediaRepository.findByStatus(mediaStatus);
     }
+
+    @Override
+    public List<Media> findAllMediaByUser(Long userId) {
+        if (userId == null) {
+            throw new IllegalArgumentException("UserId cannot be null");
+        } else {
+            return mediaRepository.findMediaByUser(userId);
+        }
+    }
 }
