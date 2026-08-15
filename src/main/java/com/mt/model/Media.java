@@ -19,8 +19,9 @@ public class Media {
         this.status = MediaStatus.TODO;
     }
 
-    public Media(long mediaId, String title, MediaType mediaType, LocalDateTime addedAt, LocalDateTime completedAt, MediaStatus status) {
+    public Media(long mediaId, long userId, String title, MediaType mediaType, LocalDateTime addedAt, LocalDateTime completedAt, MediaStatus status) {
         this.mediaId = mediaId;
+        this.userId = userId;
         this.title = title;
         this.mediaType = mediaType;
         this.addedAt = addedAt;

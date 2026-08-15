@@ -296,6 +296,10 @@ public class JdbcMediaRepository implements MediaRepository {
 
     private Media mapRowtoMedia(ResultSet rs) throws SQLException {
         Long mediaId = rs.getLong("media_id");
+
+        Long userIdValue = rs.getLong("user_id");
+        Long userId = rs.wasNull() ? null : userIdValue;
+
         String title = rs.getString("title");
         MediaType mediaType = MediaType.valueOf(rs.getString("media_type"));
         MediaStatus mediaStatus = MediaStatus.valueOf(rs.getString("media_status"));
@@ -304,6 +308,7 @@ public class JdbcMediaRepository implements MediaRepository {
 
         Media media = new Media (
                 mediaId,
+                userId,
                 title,
                 mediaType,
                 addedAt != null ? addedAt.toLocalDateTime() : null,
@@ -311,10 +316,10 @@ public class JdbcMediaRepository implements MediaRepository {
                 mediaStatus
         );
 
-        Long userIdValue = rs.getLong("user_id");
-        if (!rs.wasNull()) {
-            media.setUserId(userIdValue);
-        }
+//        Long userIdValue = rs.getLong("user_id");
+//        if (!rs.wasNull()) {
+//            media.setUserId(userIdValue);
+//        }
 
         return media;
     }
