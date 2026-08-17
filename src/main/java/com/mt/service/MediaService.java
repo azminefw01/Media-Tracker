@@ -24,9 +24,9 @@ public interface MediaService {
 
     Media updateMedia(Media media);
 
-    List<Media> findAllByMediaStatus(MediaStatus mediaStatus);
+    //List<Media> findAllByMediaStatus(MediaStatus mediaStatus);
 
-    List<Media> findAllMediaByUser(Long userId);
+    //List<Media> findAllMediaByUser(Long userId);
 
-    List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus);
+    //List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus);
 }

@@ -61,7 +61,7 @@ public class JdbcMediaRepository implements MediaRepository {
 
             try (ResultSet rs = st.executeQuery()) {
                 if (rs.next()) {
-                    return Optional.of(mapRowtoMedia(rs));
+                    return Optional.of(mapRowToMedia(rs));
                 }
             }
 
@@ -81,7 +81,7 @@ public class JdbcMediaRepository implements MediaRepository {
 
             try (ResultSet rs = st.executeQuery()) {
                 while (rs.next()) {
-                    list.add(mapRowtoMedia(rs));
+                    list.add(mapRowToMedia(rs));
                 }
             }
 
@@ -102,7 +102,7 @@ public class JdbcMediaRepository implements MediaRepository {
 
             try (ResultSet rs = st.executeQuery()) {
                 while (rs.next()) {
-                    list.add(mapRowtoMedia(rs));
+                    list.add(mapRowToMedia(rs));
                 }
             }
 
@@ -194,7 +194,7 @@ public class JdbcMediaRepository implements MediaRepository {
 
     @Override
     public boolean existsById(long mediaId) {
-        String sql = "SELECT * FROM medias WHERE media_id = ?";
+        String sql = "SELECT 1 FROM medias WHERE media_id = ?";
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
             st.setLong(1, mediaId);
@@ -209,7 +209,7 @@ public class JdbcMediaRepository implements MediaRepository {
 
     @Override
     public boolean existsByMediaType(MediaType mediaType) {
-        String sql = "SELECT * FROM medias WHERE media_type = ?";
+        String sql = "SELECT 1 FROM medias WHERE media_type = ?";
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
             st.setString(1, mediaType.name());
@@ -268,7 +268,7 @@ public class JdbcMediaRepository implements MediaRepository {
 //        return list;
 //    }
 
-    private Media mapRowtoMedia(ResultSet rs) throws SQLException {
+    private Media mapRowToMedia(ResultSet rs) throws SQLException {
         Long mediaId = rs.getLong("media_id");
         String title = rs.getString("title");
         MediaType mediaType = MediaType.valueOf(rs.getString("media_type"));

@@ -35,9 +35,9 @@ public class MediaController {
         return mediaServiceLogic.deleteMediaById(mediaId);
     }
 
-    public List<Media> findAllByMediaStatus(MediaStatus mediaStatus) {
-        return mediaServiceLogic.findAllByMediaStatus(mediaStatus);
-    }
+//    public List<Media> findAllByMediaStatus(MediaStatus mediaStatus) {
+//        return mediaServiceLogic.findAllByMediaStatus(mediaStatus);
+//    }
 
     public Media updateMedia(Media media) {
         return mediaServiceLogic.updateMedia(media);
@@ -47,11 +47,11 @@ public class MediaController {
         return mediaServiceLogic.deleteByMedia(media);
     }
 
-    public List<Media> findAllMediaByUser(Long userId) {
-        return mediaServiceLogic.findAllMediaByUser(userId);
-    }
+//    public List<Media> findAllMediaByUser(Long userId) {
+//        return mediaServiceLogic.findAllMediaByUser(userId);
+//    }
 
-    public List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus) {
-        return mediaServiceLogic.findMediaByTypeAndStatus(mediaType, mediaStatus);
-    }
+//    public List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus) {
+//        return mediaServiceLogic.findMediaByTypeAndStatus(mediaType, mediaStatus);
+//    }
 }
