@@ -18,7 +18,7 @@ public interface MediaRepository {
 
     List<Media> findByMediaType(MediaType mediaType);
 
-    List<Media> findByStatus(MediaStatus mediaStatus);
+    //List<Media> findByStatus(MediaStatus mediaStatus);
 
     Media update(Media media);
 
@@ -30,7 +30,7 @@ public interface MediaRepository {
 
     boolean existsByMediaType(MediaType mediaType);
 
-    List<Media> findMediaByUser(Long userId);
+    //List<Media> findMediaByUser(Long userId);
 
-    List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus);
+    //List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus);
 }
