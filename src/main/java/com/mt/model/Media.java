@@ -7,33 +7,29 @@ public class Media {
     private Long mediaId;
     private String title;
     private MediaType mediaType;
-    private LocalDateTime addedAt;
-    private LocalDateTime completedAt;
-    private MediaStatus status;
-    private Long userId;
+    private LocalDateTime insertedAt;
+//    private LocalDateTime completedAt;
+//    private MediaStatus status;
+//    private Long userId;
 
     public Media(String title, MediaType mediaType) {
         this.title = title;
         this.mediaType = mediaType;
-        this.addedAt = LocalDateTime.now();
-        this.status = MediaStatus.TODO;
+        this.insertedAt = LocalDateTime.now();
     }
 
-    public Media(long mediaId, long userId, String title, MediaType mediaType, LocalDateTime addedAt, LocalDateTime completedAt, MediaStatus status) {
+    public Media(Long mediaId, String title, MediaType mediaType, LocalDateTime insertedAt) {
         this.mediaId = mediaId;
-        this.userId = userId;
         this.title = title;
         this.mediaType = mediaType;
-        this.addedAt = addedAt;
-        this.completedAt = completedAt;
-        this.status = status;
+        this.insertedAt = insertedAt;
     }
 
     public Long getMediaId() {
         return mediaId;
     }
 
-    public void setMediaId(long mediaId) {
+    public void setMediaId(Long mediaId) {
         this.mediaId = mediaId;
     }
 
@@ -53,33 +49,13 @@ public class Media {
         this.mediaType = mediaType;
     }
 
-    public LocalDateTime getAddedAt() {
-        return addedAt;
+    public LocalDateTime getInsertedAt() {
+        return insertedAt;
     }
 
-    public void setAddedAt(LocalDateTime addedAt) {
-        this.addedAt = addedAt;
+    public void setInsertedAt(LocalDateTime insertedAt) {
+        this.insertedAt = insertedAt;
     }
-
-    public LocalDateTime getCompletedAt() {
-        return completedAt;
-    }
-
-    public void setCompletedAt(LocalDateTime completedAt) {
-        this.completedAt = completedAt;
-    }
-
-    public MediaStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(MediaStatus status) {
-        this.status = status;
-    }
-
-    public Long getUserId() { return userId;}
-
-    public void setUserId(Long userId) { this.userId = userId;}
 
     @Override
     public boolean equals(Object o) {
@@ -99,10 +75,7 @@ public class Media {
                 "mediaId=" + mediaId +
                 ", title='" + title + '\'' +
                 ", mediaType=" + mediaType +
-                ", addedAt=" + addedAt +
-                ", completedAt=" + completedAt +
-                ", status=" + status +
-                ", userId=" + userId +
+                ", insertedAt=" + insertedAt +
                 '}';
     }
 }
