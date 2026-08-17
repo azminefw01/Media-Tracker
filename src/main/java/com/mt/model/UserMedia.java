@@ -18,10 +18,10 @@ public class UserMedia {
         this.mediaStatus = MediaStatus.TODO;
     }
 
-    public UserMedia(Long userMediaId,Long mediaId, Long userId, MediaStatus mediaStatus, LocalDateTime addedAt, LocalDateTime completedAt) {
+    public UserMedia(Long userMediaId, Long userId,Long mediaId, MediaStatus mediaStatus, LocalDateTime addedAt, LocalDateTime completedAt) {
         this.userMediaId = userMediaId;
-        this.mediaId = mediaId;
         this.userId = userId;
+        this.mediaId = mediaId;
         this.mediaStatus = mediaStatus;
         this.addedAt = addedAt;
         this.completedAt = completedAt;
