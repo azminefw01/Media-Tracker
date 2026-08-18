@@ -1,0 +1,31 @@
+package com.mt.service;
+
+import com.mt.model.Media;
+import com.mt.model.User;
+import com.mt.model.UserMedia;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface UserMediaService {
+
+    UserMedia createUserMedia(UserMedia userMedia);
+
+    UserMedia updateUserMedia(UserMedia userMedia);
+
+    Optional<UserMedia> findById(Long userMediaId);
+
+    Optional<UserMedia> findById(Long userId, Long mediaId);
+
+    List<UserMedia> findAllUserMedia();
+
+    List<UserMedia> findAllUserMediaByUser(User user);
+
+    boolean deleteUserMedia(Long userMediaId);
+
+    boolean deleteUserMedia(User user, Media media);
+
+    boolean existsById(Long userId, Long mediaId);
+
+    boolean existsById(Long userMediaId);
+}
