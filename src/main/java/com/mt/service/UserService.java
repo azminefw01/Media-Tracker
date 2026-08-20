@@ -19,4 +19,10 @@ public interface UserService {
     boolean  deleteUserById(Long userId);
 
     boolean deleteByUser(User user);
+
+    User changeUsername(User user, String newUsername);
+
+    User changeEmail(User user, String newEmail);
+
+    User changePassword(User user, String newPassword);
 }

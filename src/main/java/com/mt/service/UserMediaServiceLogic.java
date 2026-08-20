@@ -123,7 +123,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             throw new IllegalArgumentException("User-Media Id can't be null!");
         }
 
-        UserMedia userMedia = userMediaRepository.findById(userMediaId)
+        UserMedia userMedia = findById(userMediaId)
                 .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
 
         userMedia.startMedia();
@@ -137,7 +137,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             throw new IllegalArgumentException("User-Media Id can't be null!");
         }
 
-        UserMedia userMedia = userMediaRepository.findById(userMediaId)
+        UserMedia userMedia = findById(userMediaId)
                 .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
 
         userMedia.pauseMedia();
@@ -151,7 +151,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             throw new IllegalArgumentException("User-Media Id can't be null!");
         }
 
-        UserMedia userMedia = userMediaRepository.findById(userMediaId)
+        UserMedia userMedia = findById(userMediaId)
                 .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
 
         userMedia.dropMedia();
@@ -165,7 +165,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             throw new IllegalArgumentException("User-Media Id can't be null!");
         }
 
-        UserMedia userMedia = userMediaRepository.findById(userMediaId)
+        UserMedia userMedia = findById(userMediaId)
                 .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
 
         userMedia.resumeMedia();
@@ -179,7 +179,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             throw new IllegalArgumentException("User-Media Id can't be null!");
         }
 
-        UserMedia userMedia = userMediaRepository.findById(userMediaId)
+        UserMedia userMedia = findById(userMediaId)
                 .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
 
         userMedia.completeMedia();
@@ -193,7 +193,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             throw new IllegalArgumentException("User-Media Id can't be null!");
         }
 
-        UserMedia userMedia = userMediaRepository.findById(userMediaId)
+        UserMedia userMedia = findById(userMediaId)
                 .orElseThrow(() -> new IllegalArgumentException("User-Media does not exist!"));
 
         userMedia.replayMedia();
@@ -207,7 +207,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             throw new IllegalArgumentException("User-Media Id can't be null!");
         }
 
-        UserMedia userMedia = userMediaRepository.findById(userMediaId)
+        UserMedia userMedia = findById(userMediaId)
                 .orElseThrow(() -> new IllegalArgumentException("User-Media does not exist!"));
 
         userMedia.backlogMedia();

@@ -3,36 +3,37 @@ package com.mt.controller;
 import com.mt.model.Media;
 import com.mt.model.MediaType;
 import com.mt.model.MediaStatus;
+import com.mt.service.MediaService;
 import com.mt.service.MediaServiceLogic;
 
 import java.util.List;
 import java.util.Optional;
 
 public class MediaController {
-    private final MediaServiceLogic mediaServiceLogic;
+    private final MediaService mediaService;
 
-    public MediaController(MediaServiceLogic mediaServiceLogic) {
-        this.mediaServiceLogic = mediaServiceLogic;
+    public MediaController(MediaService mediaService) {
+        this.mediaService = mediaService;
     }
 
     public Media createMedia(String title, MediaType mediaType) {
-        return mediaServiceLogic.createMedia(title, mediaType);
+        return mediaService.createMedia(title, mediaType);
     }
 
     public List<Media> getAllMedia() {
-        return mediaServiceLogic.findAllMedia();
+        return mediaService.findAllMedia();
     }
 
     public Optional<Media> findMediaById(Long mediaId) {
-        return mediaServiceLogic.findMediaById(mediaId);
+        return mediaService.findMediaById(mediaId);
     }
 
     public List<Media> findMediabyMediaType (MediaType mediaType) {
-        return mediaServiceLogic.findAllMediaByMediaType(mediaType);
+        return mediaService.findAllMediaByMediaType(mediaType);
     }
 
     public boolean deleteMediaById(Long mediaId) {
-        return mediaServiceLogic.deleteMediaById(mediaId);
+        return mediaService.deleteMediaById(mediaId);
     }
 
 //    public List<Media> findAllByMediaStatus(MediaStatus mediaStatus) {
@@ -40,11 +41,11 @@ public class MediaController {
 //    }
 
     public Media updateMedia(Media media) {
-        return mediaServiceLogic.updateMedia(media);
+        return mediaService.updateMedia(media);
     }
 
     public boolean deletebvMedia(Media media) {
-        return mediaServiceLogic.deleteByMedia(media);
+        return mediaService.deleteByMedia(media);
     }
 
 //    public List<Media> findAllMediaByUser(Long userId) {

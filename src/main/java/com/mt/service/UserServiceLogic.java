@@ -15,22 +15,23 @@ public class UserServiceLogic implements UserService {
     }
 
     @Override
-    public User createUser (String username, String email, String passwordHash) {
+    public User createUser(String username, String email, String passwordHash) {
         if (username.isBlank() || email.isBlank() || passwordHash.isBlank()) {
             throw new IllegalArgumentException("Username or email or password cannot be blank");
-        } else {
-            User user = new User (username, email, passwordHash);
-            return userRepository.save(user);
         }
+
+        User user = new User(username, email, passwordHash);
+
+        return userRepository.save(user);
     }
 
     @Override
-    public User updateUser (User user) {
+    public User updateUser(User user) {
         if (user.getUsername().isBlank() || user.getEmail().isBlank() || user.getPasswordHash().isBlank()) {
             throw new IllegalArgumentException("Username or email or password cannot be blank");
         }
 
-        if (user.getUserId() == null) {
+        if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException(user.getUserId() + " cannot be null");
         }
 
@@ -80,5 +81,44 @@ public class UserServiceLogic implements UserService {
             return userRepository.deleteByUser(user);
         }
 
+    }
+
+    public User changeUsername(User user, String newUsername) {
+        if (user == null || user.getUserId() == null) {
+            throw new IllegalArgumentException("Invalid user");
+        }
+
+        User retrieved = findUserById(user.getUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist"));
+
+        retrieved.setUsername(newUsername);
+
+        return updateUser(retrieved);
+    }
+
+    public User changeEmail(User user, String newEmail) {
+        if (user == null || user.getUserId() == null) {
+            throw new IllegalArgumentException("Invalid user");
+        }
+
+        User retrieved = findUserById(user.getUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist"));
+
+        retrieved.setEmail(newEmail);
+
+        return updateUser(retrieved);
+    }
+
+    public User changePassword(User user, String newPassword) {
+        if (user == null || user.getUserId() == null) {
+            throw new IllegalArgumentException("Invalid user");
+        }
+
+        User retrieved = findUserById(user.getUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist"));
+
+        retrieved.setPasswordHash(newPassword);
+
+        return updateUser(retrieved);
     }
 }
