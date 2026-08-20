@@ -3,55 +3,83 @@ package com.mt.controller;
 import com.mt.model.Media;
 import com.mt.model.User;
 import com.mt.model.UserMedia;
-import com.mt.service.UserMediaServiceLogic;
+import com.mt.service.UserMediaService;
 
 import java.util.List;
 import java.util.Optional;
 
 public class UserMediaController {
-    private UserMediaServiceLogic userMediaServiceLogic;
+    private UserMediaService userMediaService;
 
-    public UserMediaController (UserMediaServiceLogic userMediaServiceLogic) {
-        this.userMediaServiceLogic = userMediaServiceLogic;
+    public UserMediaController (UserMediaService userMediaService) {
+        this.userMediaService = userMediaService;
     }
 
     public UserMedia createUserMedia(UserMedia userMedia) {
-        return userMediaServiceLogic.createUserMedia(userMedia);
+        return userMediaService.createUserMedia(userMedia);
     };
 
     public UserMedia updateUserMedia(UserMedia userMedia) {
-        return userMediaServiceLogic.updateUserMedia(userMedia);
+        return userMediaService.updateUserMedia(userMedia);
     };
 
     public Optional<UserMedia> findById(Long userMediaId) {
-        return userMediaServiceLogic.findById(userMediaId);
+        return userMediaService.findById(userMediaId);
     };
 
     public Optional<UserMedia> findById(Long userId, Long mediaId) {
-        return userMediaServiceLogic.findById(userId, mediaId);
+        return userMediaService.findById(userId, mediaId);
     };
 
     public List<UserMedia> findAllUserMedia() {
-        return userMediaServiceLogic.findAllUserMedia();
+        return userMediaService.findAllUserMedia();
     };
 
     public List<UserMedia> findAllUserMediaByUser(User user) {
-        return userMediaServiceLogic.findAllUserMediaByUser(user);
+        return userMediaService.findAllUserMediaByUser(user);
     };
 
     public boolean deleteUserMedia(Long userMediaId) {
-        return userMediaServiceLogic.deleteUserMedia(userMediaId);
+        return userMediaService.deleteUserMedia(userMediaId);
     };
 
     public boolean deleteUserMedia(User user, Media media) {
-        return userMediaServiceLogic.deleteUserMedia(user, media);
+        return userMediaService.deleteUserMedia(user, media);
     };
 
     public boolean existsById(Long userId, Long mediaId) {
-        return userMediaServiceLogic.existsById(userId, mediaId);
+        return userMediaService.existsById(userId, mediaId);
     };
 
     public boolean existsById(Long userMediaId) {
-        return userMediaServiceLogic.existsById(userMediaId);
+        return userMediaService.existsById(userMediaId);
+    };
+
+    public UserMedia startMedia(Long userMediaId) {
+        return userMediaService.startMedia(userMediaId);
+    };
+
+    public UserMedia pauseMedia(Long userMediaId) {
+        return userMediaService.pauseMedia(userMediaId);
+    };
+
+    public UserMedia dropMedia(Long userMediaId) {
+        return userMediaService.dropMedia(userMediaId);
+    };
+
+    public UserMedia resumeMedia(Long userMediaId) {
+        return userMediaService.resumeMedia(userMediaId);
+    };
+
+    public UserMedia completeMedia(Long userMediaId) {
+        return userMediaService.completeMedia(userMediaId);
+    };
+
+    public UserMedia replayMedia(Long userMediaId) {
+        return userMediaService.replayMedia(userMediaId);
+    };
+
+    public UserMedia backlogMedia(Long userMediaId) {
+        return userMediaService.backlogMedia(userMediaId);
     };
 }
