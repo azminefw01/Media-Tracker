@@ -28,4 +28,18 @@ public interface UserMediaService {
     boolean existsById(Long userId, Long mediaId);
 
     boolean existsById(Long userMediaId);
+
+    UserMedia startMedia(Long userMediaId);
+
+    UserMedia pauseMedia(Long userMediaId);
+
+    UserMedia dropMedia(Long userMediaId);
+
+    UserMedia resumeMedia(Long userMediaId);
+
+    UserMedia completeMedia(Long userMediaId);
+
+    UserMedia replayMedia(Long userMediaId);
+
+    UserMedia backlogMedia(Long userMediaId);
 }
