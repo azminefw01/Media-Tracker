@@ -98,4 +98,63 @@ public class UserMedia {
                 ", completedAt=" + completedAt +
                 '}';
     }
+
+    public void startMedia() {
+        if (mediaStatus != MediaStatus.TODO) {
+            throw new IllegalArgumentException("Only TODO Media can be started!");
+        }
+
+        this.mediaStatus = MediaStatus.IN_PROGRESS;
+    }
+
+    public void pauseMedia() {
+        if (mediaStatus != MediaStatus.IN_PROGRESS) {
+            throw new IllegalArgumentException("Only IN_PROGRESS Media can be paused!");
+        }
+
+        this.mediaStatus = MediaStatus.PAUSED;
+    }
+
+    // Drop Media works by manual input from the user
+    public void dropMedia() {
+        if (mediaStatus != MediaStatus.IN_PROGRESS && mediaStatus != MediaStatus.PAUSED && mediaStatus != MediaStatus.BACKLOG) {
+            throw new IllegalArgumentException("Only Media that have been started in some way can be dropped!");
+        }
+
+        this.mediaStatus = MediaStatus.DROPPED;
+    }
+
+    public void resumeMedia() {
+        if (mediaStatus == MediaStatus.PAUSED || mediaStatus == MediaStatus.DROPPED || mediaStatus == MediaStatus.BACKLOG) {
+            this.mediaStatus = MediaStatus.IN_PROGRESS;
+        }
+    }
+
+    public void completeMedia() {
+        if (mediaStatus !=  MediaStatus.COMPLETED) {
+            this.mediaStatus = MediaStatus.COMPLETED;
+            this.completedAt = LocalDateTime.now();
+        }
+    }
+
+    public boolean isComplete() {
+        return mediaStatus == MediaStatus.COMPLETED;
+    }
+
+    public void replayMedia() {
+        if (mediaStatus == MediaStatus.COMPLETED) {
+            this.mediaStatus = MediaStatus.IN_PROGRESS;
+            this.completedAt = null;
+        }
+    }
+
+    // Backlog Media works automatically after not playing a certain amount of time
+    public void backlogMedia() {
+        if (mediaStatus != MediaStatus.IN_PROGRESS && mediaStatus != MediaStatus.PAUSED ) {
+            throw new IllegalArgumentException("Only Media that have started in some way can be backlogged!");
+        }
+
+        this.mediaStatus = MediaStatus.BACKLOG;
+    }
+
 }
