@@ -54,12 +54,6 @@ public class UserServiceLogic implements UserService {
 
     @Override
     public boolean deleteUserById(Long userId) {
-//        if (!userRepository.existsById(userId)) {
-//            throw new IllegalArgumentException("Failed to delete user with ID " + userId);
-//        } else {
-//            return userRepository.deleteById(userId);
-//        }
-
         boolean deleted = userRepository.deleteById(userId);
 
         if (!deleted) {
