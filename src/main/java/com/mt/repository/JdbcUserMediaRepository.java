@@ -211,16 +211,18 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
 
     @Override
     public boolean existsById(Long userId, Long mediaId) {
-        String sql = "SELECT 1 FROM user_medias WHERE user_id =? AND media_id = ?";
+        String sql = "SELECT 1 FROM user_medias WHERE user_id = ? AND media_id = ?";
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
             st.setLong(1, userId);
             st.setLong(2, mediaId);
 
-            return st.executeUpdate() > 0;
+            try (ResultSet rs = st.executeQuery()) {
+                return rs.next();
+            }
 
         } catch (SQLException e) {
-            throw new RuntimeException("Unable to delete the User Media integration! " + e.getMessage());
+            throw new RuntimeException("Unable to find the User Media integration! " + e.getMessage());
         }
     }
 
