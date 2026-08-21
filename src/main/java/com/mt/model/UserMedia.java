@@ -131,6 +131,10 @@ public class UserMedia {
     }
 
     public void completeMedia() {
+        if (mediaStatus == MediaStatus.TODO) {
+            throw new IllegalArgumentException("Only started media can be completed!");
+        }
+
         if (mediaStatus !=  MediaStatus.COMPLETED) {
             this.mediaStatus = MediaStatus.COMPLETED;
             this.completedAt = LocalDateTime.now();
@@ -142,10 +146,12 @@ public class UserMedia {
     }
 
     public void replayMedia() {
-        if (mediaStatus == MediaStatus.COMPLETED) {
-            this.mediaStatus = MediaStatus.IN_PROGRESS;
-            this.completedAt = null;
+        if (mediaStatus != MediaStatus.COMPLETED) {
+            throw new IllegalArgumentException("Only COMPLETED Media can be replayed!");
         }
+
+        this.mediaStatus = MediaStatus.IN_PROGRESS;
+        this.completedAt = null;
     }
 
     // Backlog Media works automatically after not playing a certain amount of time
