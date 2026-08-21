@@ -11,7 +11,7 @@ import java.util.Optional;
 public class MediaServiceLogic implements MediaService {
     private MediaRepository mediaRepository;
 
-    public MediaServiceLogic (MediaRepository mediaRepository) {
+    public MediaServiceLogic(MediaRepository mediaRepository) {
         this.mediaRepository = mediaRepository;
     }
 
@@ -19,11 +19,12 @@ public class MediaServiceLogic implements MediaService {
     public Media createMedia(String title, MediaType mediaType) {
         if (title.isBlank() || mediaType == null) {
             throw new IllegalArgumentException("Title or mediaType is required");
-        } else {
-            Media media = new Media(title, mediaType);
-
-            return mediaRepository.save(media);
         }
+
+        Media media = new Media(title, mediaType);
+
+        return mediaRepository.save(media);
+
     }
 
     @Override
@@ -61,7 +62,7 @@ public class MediaServiceLogic implements MediaService {
 
     @Override
     public Media updateMedia(Media media) {
-        if (media.getMediaId() == null) {
+        if (media == null || media.getMediaId() == null) {
             throw new IllegalArgumentException("Media ID cannot be null while updating");
         }
 
@@ -94,4 +95,35 @@ public class MediaServiceLogic implements MediaService {
 //            return mediaRepository.findMediaByTypeAndStatus(mediaType, mediaStatus);
 //        }
 //    }
+
+
+    @Override
+    public Media changeTitle(Media media, String newTitle) {
+        if (media == null || media.getMediaId() == null) {
+            throw new IllegalArgumentException("Media ID cannot be null while updating");
+        }
+
+        if (newTitle.isBlank() || newTitle.equals(media.getTitle())) {
+            throw new IllegalArgumentException("Title cannot be blank or the same!");
+        }
+
+        media.setTitle(newTitle);
+
+        return updateMedia(media);
+    }
+
+    @Override
+    public Media changeType(Media media, MediaType newMediaType) {
+        if (media == null || media.getMediaId() == null) {
+            throw new IllegalArgumentException("Media ID cannot be null while updating");
+        }
+
+        if (newMediaType == null) {
+            throw new IllegalArgumentException("Media type cannot be null");
+        }
+
+        media.setMediaType(newMediaType);
+
+        return updateMedia(media);
+    }
 }

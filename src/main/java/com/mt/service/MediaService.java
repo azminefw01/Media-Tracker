@@ -29,4 +29,8 @@ public interface MediaService {
     //List<Media> findAllMediaByUser(Long userId);
 
     //List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus);
+
+    Media changeTitle(Media media, String newTitle);
+
+    Media changeType(Media media, MediaType newMediaType);
 }
