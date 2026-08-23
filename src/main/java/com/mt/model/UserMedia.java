@@ -63,17 +63,17 @@ public class UserMedia {
         return addedAt;
     }
 
-    public void setAddedAt(LocalDateTime addedAt) {
-        this.addedAt = addedAt;
-    }
+//    public void setAddedAt(LocalDateTime addedAt) {
+//        this.addedAt = addedAt;
+//    }
 
     public LocalDateTime getCompletedAt() {
         return completedAt;
     }
 
-    public void setCompletedAt(LocalDateTime completedAt) {
-        this.completedAt = completedAt;
-    }
+//    public void setCompletedAt(LocalDateTime completedAt) {
+//        this.completedAt = completedAt;
+//    }
 
     @Override
     public boolean equals(Object o) {

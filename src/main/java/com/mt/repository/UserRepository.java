@@ -7,17 +7,31 @@ import java.util.Optional;
 
 public interface UserRepository {
 
+    // C
+
     User save(User user);
 
-    User update(User user);
+
+    // R
 
     List<User> findAll();
 
     Optional<User> findById(Long userId);
 
+
+    // U
+
+    User update(User user);
+
+
+    // D
+
     boolean deleteById(Long userId);
 
     boolean deleteByUser(User user);
+
+
+    // Helper method
 
     boolean existsById(Long userId);
 }

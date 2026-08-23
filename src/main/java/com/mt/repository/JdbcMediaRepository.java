@@ -52,6 +52,7 @@ public class JdbcMediaRepository implements MediaRepository {
         return media;
     }
 
+
     @Override
     public Optional<Media> findById(long mediaId) {
         String sql = "SELECT * FROM medias WHERE media_id = ?";
@@ -113,26 +114,6 @@ public class JdbcMediaRepository implements MediaRepository {
         }
     }
 
-//    @Override
-//    public List<Media> findByStatus(MediaStatus mediaStatus) {
-//        String sql = "SELECT * FROM medias WHERE media_status = ?";
-//        ArrayList<Media> list = new ArrayList<>();
-//
-//        try (PreparedStatement st = connection.prepareStatement(sql)) {
-//            st.setString(1, mediaStatus.name());
-//
-//            try (ResultSet rs = st.executeQuery()) {
-//                while (rs.next()) {
-//                    list.add(mapRowtoMedia(rs));
-//                }
-//            }
-//
-//            return list;
-//
-//        } catch (SQLException e) {
-//            throw new RuntimeException("Unable to find medias by media status! " + e.getMessage());
-//        }
-//    }
 
     @Override
     public Media update(Media media) {
@@ -164,6 +145,7 @@ public class JdbcMediaRepository implements MediaRepository {
         return media;
     }
 
+
     @Override
     public boolean deleteById(long mediaId) {
         String sql = "DELETE FROM medias WHERE media_id = ?";
@@ -191,6 +173,7 @@ public class JdbcMediaRepository implements MediaRepository {
             throw new RuntimeException("Unable to delete media! " + e.getMessage());
         }
     }
+
 
     @Override
     public boolean existsById(long mediaId) {
@@ -223,7 +206,58 @@ public class JdbcMediaRepository implements MediaRepository {
         }
     }
 
-//    @Override
+
+    private Media mapRowToMedia(ResultSet rs) throws SQLException {
+        Long mediaId = rs.getLong("media_id");
+        String title = rs.getString("title");
+        MediaType mediaType = MediaType.valueOf(rs.getString("media_type"));
+        Timestamp insertedAt = rs.getTimestamp("inserted_at");
+
+//        Long userIdValue = rs.getLong("user_id");
+//        Long userId = rs.wasNull() ? null : userIdValue;
+
+//        MediaStatus mediaStatus = MediaStatus.valueOf(rs.getString("media_status"));
+
+//        Timestamp completedAt = rs.getTimestamp("completed_at");
+
+        Media media = new Media (
+                mediaId,
+                title,
+                mediaType,
+                insertedAt != null ? insertedAt.toLocalDateTime() : null
+        );
+
+//        Long userIdValue = rs.getLong("user_id");
+//        if (!rs.wasNull()) {
+//            media.setUserId(userIdValue);
+//        }
+
+        return media;
+    }
+
+
+    //    @Override
+//    public List<Media> findByStatus(MediaStatus mediaStatus) {
+//        String sql = "SELECT * FROM medias WHERE media_status = ?";
+//        ArrayList<Media> list = new ArrayList<>();
+//
+//        try (PreparedStatement st = connection.prepareStatement(sql)) {
+//            st.setString(1, mediaStatus.name());
+//
+//            try (ResultSet rs = st.executeQuery()) {
+//                while (rs.next()) {
+//                    list.add(mapRowtoMedia(rs));
+//                }
+//            }
+//
+//            return list;
+//
+//        } catch (SQLException e) {
+//            throw new RuntimeException("Unable to find medias by media status! " + e.getMessage());
+//        }
+//    }
+
+    //    @Override
 //    public List<Media> findMediaByUser(Long userId) {
 //        String sql = "SELECT * FROM medias WHERE user_id = ?";
 //        List<Media> list = new ArrayList<>();
@@ -268,31 +302,4 @@ public class JdbcMediaRepository implements MediaRepository {
 //        return list;
 //    }
 
-    private Media mapRowToMedia(ResultSet rs) throws SQLException {
-        Long mediaId = rs.getLong("media_id");
-        String title = rs.getString("title");
-        MediaType mediaType = MediaType.valueOf(rs.getString("media_type"));
-        Timestamp insertedAt = rs.getTimestamp("inserted_at");
-
-//        Long userIdValue = rs.getLong("user_id");
-//        Long userId = rs.wasNull() ? null : userIdValue;
-
-//        MediaStatus mediaStatus = MediaStatus.valueOf(rs.getString("media_status"));
-
-//        Timestamp completedAt = rs.getTimestamp("completed_at");
-
-        Media media = new Media (
-                mediaId,
-                title,
-                mediaType,
-                insertedAt != null ? insertedAt.toLocalDateTime() : null
-        );
-
-//        Long userIdValue = rs.getLong("user_id");
-//        if (!rs.wasNull()) {
-//            media.setUserId(userIdValue);
-//        }
-
-        return media;
-    }
 }

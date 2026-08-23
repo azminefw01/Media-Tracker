@@ -10,7 +10,12 @@ import java.util.Optional;
 
 public interface UserMediaRepository {
 
+    // C
+
     UserMedia save (Long userId, Long mediaId);
+
+
+    // R
 
     Optional<UserMedia> findById(Long userMediaId);
 
@@ -22,13 +27,22 @@ public interface UserMediaRepository {
 
     List<UserMedia> findUserMediaByStatus(MediaStatus mediaStatus);
 
+
+    // U
+
     UserMedia update(UserMedia userMedia);
 
-    boolean existsById(Long userMediaId);
 
-    boolean existsById(Long userId, Long mediaId);
+    // D
 
     boolean deleteByUserAndMedia(User user, Media media);
 
     boolean deleteById(Long userMediaId);
+
+
+    // Helper methods
+
+    boolean existsById(Long userMediaId);
+
+    boolean existsById(Long userId, Long mediaId);
 }

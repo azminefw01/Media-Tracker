@@ -34,6 +34,6 @@ public class UserController {
     }
 
     public boolean deleteByUser(User user) {
-        return userService.deleteByUser(user);
+        return userService.deleteUserByUser(user);
     }
 }

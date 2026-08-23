@@ -45,7 +45,7 @@ public class MediaController {
     }
 
     public boolean deletebvMedia(Media media) {
-        return mediaService.deleteByMedia(media);
+        return mediaService.deleteMediaByMedia(media);
     }
 
 //    public List<Media> findAllMediaByUser(Long userId) {

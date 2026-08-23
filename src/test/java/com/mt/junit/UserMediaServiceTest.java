@@ -50,7 +50,7 @@ public class UserMediaServiceTest {
 
             System.out.println("Update");
             userService.changeUsername(createdUser, "New Tester");
-            mediaService.changeType(createdMedia, MediaType.SERIES);
+            mediaService.changeMediaType(createdMedia, MediaType.SERIES);
             userMediaService.startMedia(createdUserMedia);
             System.out.println("Updated User: " + createdUser);
             System.out.println("Updated Media: " + createdMedia);
@@ -66,8 +66,8 @@ public class UserMediaServiceTest {
 
             System.out.println("Deletion:");
             System.out.println("Deleted User-Media: " + userMediaService.deleteUserMedia(createdUser, createdMedia));
-            System.out.println("Deleted User: " + userService.deleteByUser(createdUser));
-            System.out.println("Deleted Media: " + mediaService.deleteByMedia(createdMedia));
+            System.out.println("Deleted User: " + userService.deleteUserByUser(createdUser));
+            System.out.println("Deleted Media: " + mediaService.deleteMediaByMedia(createdMedia));
 
             System.out.println();
 

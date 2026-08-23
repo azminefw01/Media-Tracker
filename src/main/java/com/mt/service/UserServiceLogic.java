@@ -14,6 +14,7 @@ public class UserServiceLogic implements UserService {
         this.userRepository = userRepository;
     }
 
+
     @Override
     public User createUser(String username, String email, String passwordHash) {
         if (username.isBlank() || email.isBlank() || passwordHash.isBlank()) {
@@ -25,14 +26,32 @@ public class UserServiceLogic implements UserService {
         return userRepository.save(user);
     }
 
+
+    @Override
+    public Optional<User> findUserById(Long userId) {
+        if (userId == null) {
+            throw new IllegalArgumentException("UserId cannot be null!");
+        }
+
+        return userRepository.findById(userId);
+    }
+
+    @Override
+    public List<User> findAllUsers() {
+        List<User> userList = userRepository.findAll();
+
+        if (userList.isEmpty()) {
+            throw new IllegalArgumentException("No users found!");
+        }
+
+        return userRepository.findAll();
+    }
+
+
     @Override
     public User updateUser(User user) {
         if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException(user.getUserId() + " cannot be null");
-        }
-
-        if (user.getUsername().isBlank() || user.getEmail().isBlank() || user.getPasswordHash().isBlank()) {
-            throw new IllegalArgumentException("Username or email or password cannot be blank");
         }
 
         if (!userRepository.existsById(user.getUserId())) {
@@ -42,15 +61,6 @@ public class UserServiceLogic implements UserService {
         return userRepository.update(user);
     }
 
-    @Override
-    public Optional<User> findUserById(Long userId) {
-        return userRepository.findById(userId);
-    }
-
-    @Override
-    public List<User> findAllUsers() {
-        return userRepository.findAll();
-    }
 
     @Override
     public boolean deleteUserById(Long userId) {
@@ -64,26 +74,30 @@ public class UserServiceLogic implements UserService {
     }
 
     @Override
-    public boolean deleteByUser(User user) {
+    public boolean deleteUserByUser(User user) {
         if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException("Invalid user");
         }
 
         if (!userRepository.existsById(user.getUserId())) {
             throw new IllegalArgumentException("Failed to delete user  " + user.getUsername());
-        } else {
-            return userRepository.deleteByUser(user);
         }
 
+        return userRepository.deleteByUser(user);
     }
+
 
     public User changeUsername(User user, String newUsername) {
         if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException("Invalid user");
+            throw new IllegalArgumentException("Invalid user!");
         }
 
         if (newUsername.isBlank() || newUsername.equals(user.getUsername())) {
-            throw new IllegalArgumentException("New username cannot be blank or the same");
+            throw new IllegalArgumentException("New username cannot be blank!");
+        }
+
+        if (newUsername.equals(user.getUsername())) {
+            throw new IllegalArgumentException("New username cannot be the same as the old username!");
         }
 
         if (!userRepository.existsById(user.getUserId())) {
@@ -97,11 +111,15 @@ public class UserServiceLogic implements UserService {
 
     public User changeEmail(User user, String newEmail) {
         if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException("Invalid user");
+            throw new IllegalArgumentException("Invalid user!");
         }
 
-        if (newEmail.isBlank() || newEmail.equals(user.getEmail())) {
-            throw new IllegalArgumentException("New email cannot be blank or the same");
+        if (newEmail.isBlank()) {
+            throw new IllegalArgumentException("New email cannot be blank!");
+        }
+
+        if (newEmail.equals(user.getEmail())) {
+            throw new IllegalArgumentException("New email cannot be the same as the old email!");
         }
 
         if (!userRepository.existsById(user.getUserId())) {
@@ -115,11 +133,15 @@ public class UserServiceLogic implements UserService {
 
     public User changePassword(User user, String newPassword) {
         if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException("Invalid user");
+            throw new IllegalArgumentException("Invalid user!");
         }
 
-        if (newPassword.isBlank() || newPassword.equals(user.getPasswordHash())) {
-            throw new IllegalArgumentException("New password cannot be blank or the same");
+        if (newPassword.isBlank()) {
+            throw new IllegalArgumentException("New password cannot be blank!");
+        }
+
+        if (newPassword.equals(user.getPasswordHash())) {
+            throw new IllegalArgumentException("New password cannot be the same as the old password");
         }
 
         user.setPasswordHash(newPassword);

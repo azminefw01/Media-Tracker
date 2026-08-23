@@ -55,37 +55,6 @@ public class JdbcUserRepository implements UserRepository {
         return user;
     }
 
-    @Override
-    public User update(User user) {
-        String sql = """
-                UPDATE users
-                SET username = ?, password_hash = ?, email = ?, updated_at = ? WHERE user_id = ?
-                """;
-
-        try (PreparedStatement st = connection.prepareStatement(sql)) {
-
-            st.setString(1, user.getUsername());
-
-            st.setString(2, user.getPasswordHash());
-
-            st.setString(3, user.getEmail());
-
-            st.setTimestamp(4, java.sql.Timestamp.valueOf(user.getUpdatedAt()));
-
-            st.setLong(5, user.getUserId());
-
-            int affectedRows = st.executeUpdate();
-
-            if (affectedRows == 0) {
-                throw new RuntimeException("Updating user " + user.getUserId() + " failed");
-            }
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Unable to update user " + user.getUserId() + " " + e.getMessage());
-        }
-
-        return user;
-    }
 
     @Override
     public List<User> findAll() {
@@ -128,6 +97,40 @@ public class JdbcUserRepository implements UserRepository {
         }
     }
 
+
+    @Override
+    public User update(User user) {
+        String sql = """
+                UPDATE users
+                SET username = ?, password_hash = ?, email = ?, updated_at = ? WHERE user_id = ?
+                """;
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+
+            st.setString(1, user.getUsername());
+
+            st.setString(2, user.getPasswordHash());
+
+            st.setString(3, user.getEmail());
+
+            st.setTimestamp(4, java.sql.Timestamp.valueOf(user.getUpdatedAt()));
+
+            st.setLong(5, user.getUserId());
+
+            int affectedRows = st.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new RuntimeException("Updating user " + user.getUserId() + " failed");
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to update user " + user.getUserId() + " " + e.getMessage());
+        }
+
+        return user;
+    }
+
+
     @Override
     public boolean deleteById(Long userId) {
         String sql = "DELETE FROM users WHERE user_id = ?";
@@ -156,6 +159,7 @@ public class JdbcUserRepository implements UserRepository {
         }
     }
 
+
     @Override
     public boolean existsById(Long userId) {
         String sql = "SELECT * FROM users WHERE user_id = ?";
@@ -175,6 +179,7 @@ public class JdbcUserRepository implements UserRepository {
             throw new RuntimeException("User with the it " + userId + " doesn't exist " + e.getMessage());
         }
     }
+
 
     private User mapRowToUser (ResultSet resultSet) throws SQLException{
         Long userId = resultSet.getLong("user_id");

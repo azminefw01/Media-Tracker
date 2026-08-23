@@ -10,7 +10,12 @@ import java.util.Optional;
 
 public interface MediaService {
 
+    // C
+
     Media createMedia(String title, MediaType mediaType);
+
+
+    // R
 
     Optional<Media> findMediaById (Long Id);
 
@@ -18,19 +23,29 @@ public interface MediaService {
 
     List<Media> findAllMediaByMediaType(MediaType mediaType);
 
-    boolean deleteMediaById (Long Id);
 
-    boolean deleteByMedia(Media media);
+    // U
 
     Media updateMedia(Media media);
+
+
+    // D
+
+    boolean deleteMediaById (Long Id);
+
+    boolean deleteMediaByMedia(Media media);
+
+
+    // Action methods
+
+    Media changeTitle(Media media, String newTitle);
+
+    Media changeMediaType(Media media, MediaType newMediaType);
+
 
     //List<Media> findAllByMediaStatus(MediaStatus mediaStatus);
 
     //List<Media> findAllMediaByUser(Long userId);
 
     //List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus);
-
-    Media changeTitle(Media media, String newTitle);
-
-    Media changeType(Media media, MediaType newMediaType);
 }

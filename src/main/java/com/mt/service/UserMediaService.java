@@ -9,28 +9,56 @@ import java.util.Optional;
 
 public interface UserMediaService {
 
+    // C
+
     UserMedia createUserMedia(UserMedia userMedia);
 
-    UserMedia updateUserMedia(UserMedia userMedia);
 
+    // R
 
-    Optional<UserMedia> findById(Long userMediaId);
+    Optional<UserMedia> findUserMediaById(Long userMediaId);
 
-    Optional<UserMedia> findById(Long userId, Long mediaId);
+    Optional<UserMedia> findUserMediaById(Long userId, Long mediaId);
 
     List<UserMedia> findAllUserMedia();
 
     List<UserMedia> findAllUserMediaByUser(User user);
 
 
+    // U
+
+    UserMedia updateUserMedia(UserMedia userMedia);
+
+
+    // D
+
     boolean deleteUserMedia(Long userMediaId);
 
     boolean deleteUserMedia(User user, Media media);
 
 
+    // Helper methods
+
     boolean existsById(Long userId, Long mediaId);
 
     boolean existsById(Long userMediaId);
+
+
+    // Action methods
+
+    UserMedia startMedia(UserMedia userMedia);
+
+    UserMedia pauseMedia(UserMedia userMedia);
+
+    UserMedia dropMedia(UserMedia userMedia);
+
+    UserMedia resumeMedia(UserMedia userMedia);
+
+    UserMedia completeMedia(UserMedia userMedia);
+
+    UserMedia replayMedia(UserMedia userMedia);
+
+    UserMedia backlogMedia(UserMedia userMedia);
 
 
     UserMedia startMedia(Long userMediaId);
@@ -46,19 +74,4 @@ public interface UserMediaService {
     UserMedia replayMedia(Long userMediaId);
 
     UserMedia backlogMedia(Long userMediaId);
-
-
-    UserMedia startMedia(UserMedia userMedia);
-
-    UserMedia pauseMedia(UserMedia userMedia);
-
-    UserMedia dropMedia(UserMedia userMedia);
-
-    UserMedia resumeMedia(UserMedia userMedia);
-
-    UserMedia completeMedia(UserMedia userMedia);
-
-    UserMedia replayMedia(UserMedia userMedia);
-
-    UserMedia backlogMedia(UserMedia userMedia);
 }

@@ -51,6 +51,7 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
         }
     }
 
+
     @Override
     public Optional<UserMedia> findById(Long userMediaId) {
         String sql = "SELECT * FROM user_medias WHERE user_media_id = ?";
@@ -154,6 +155,7 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
         return list;
     }
 
+
     @Override
     public UserMedia update(UserMedia userMedia) {
         String sql = """
@@ -188,6 +190,37 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
 
         return userMedia;
     }
+
+
+    @Override
+    public boolean deleteByUserAndMedia(User user, Media media) {
+        String sql = "DELETE FROM user_medias WHERE user_id =? AND media_id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, user.getUserId());
+            st.setLong(2, media.getMediaId());
+
+            return st.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to delete the User Media integration! " + e.getMessage());
+        }
+    }
+
+    @Override
+    public boolean deleteById(Long userMediaId) {
+        String sql = "DELETE FROM user_medias WHERE user_media_id = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, userMediaId);
+
+            return st.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to delete the User Media integration! " + e.getMessage());
+        }
+    }
+
 
     @Override
     public boolean existsById(Long userMediaId) {
@@ -226,34 +259,6 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
         }
     }
 
-    @Override
-    public boolean deleteByUserAndMedia(User user, Media media) {
-        String sql = "DELETE FROM user_medias WHERE user_id =? AND media_id = ?";
-
-        try (PreparedStatement st = connection.prepareStatement(sql)) {
-            st.setLong(1, user.getUserId());
-            st.setLong(2, media.getMediaId());
-
-            return st.executeUpdate() > 0;
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Unable to delete the User Media integration! " + e.getMessage());
-        }
-    }
-
-    @Override
-    public boolean deleteById(Long userMediaId) {
-        String sql = "DELETE FROM user_medias WHERE user_media_id = ?";
-
-        try (PreparedStatement st = connection.prepareStatement(sql)) {
-            st.setLong(1, userMediaId);
-
-            return st.executeUpdate() > 0;
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Unable to delete the User Media integration! " + e.getMessage());
-        }
-    }
 
     private UserMedia mapRowToUserMedia(ResultSet rs) throws SQLException {
         Long userMediaId = rs.getLong("user_media_id");

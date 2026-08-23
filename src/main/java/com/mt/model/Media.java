@@ -53,9 +53,9 @@ public class Media {
         return insertedAt;
     }
 
-    public void setInsertedAt(LocalDateTime insertedAt) {
-        this.insertedAt = insertedAt;
-    }
+//    public void setInsertedAt(LocalDateTime insertedAt) {
+//        this.insertedAt = insertedAt;
+//    }
 
     @Override
     public boolean equals(Object o) {

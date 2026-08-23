@@ -129,7 +129,7 @@ public class UMSJUnitTest {
                     "New Tester"
             );
 
-            mediaService.changeType(
+            mediaService.changeMediaType(
                     createdMedia,
                     MediaType.SERIES
             );
@@ -197,11 +197,11 @@ public class UMSJUnitTest {
             );
 
             assertTrue(
-                    userService.deleteByUser(createdUser)
+                    userService.deleteUserByUser(createdUser)
             );
 
             assertTrue(
-                    mediaService.deleteByMedia(createdMedia)
+                    mediaService.deleteMediaByMedia(createdMedia)
             );
 
 
