@@ -71,9 +71,9 @@ public class UserMedia {
         return completedAt;
     }
 
-//    public void setCompletedAt(LocalDateTime completedAt) {
-//        this.completedAt = completedAt;
-//    }
+    public void setCompletedAt(LocalDateTime completedAt) {
+        this.completedAt = completedAt;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -137,7 +137,7 @@ public class UserMedia {
 
         if (mediaStatus !=  MediaStatus.COMPLETED) {
             this.mediaStatus = MediaStatus.COMPLETED;
-            this.completedAt = LocalDateTime.now();
+            this.setCompletedAt(LocalDateTime.now());
         }
     }
 
@@ -151,7 +151,7 @@ public class UserMedia {
         }
 
         this.mediaStatus = MediaStatus.IN_PROGRESS;
-        this.completedAt = null;
+        this.setCompletedAt(null);
     }
 
     // Backlog Media works automatically after not playing a certain amount of time

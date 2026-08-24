@@ -3,6 +3,7 @@ package com.mt.service;
 import com.mt.model.User;
 import com.mt.repository.UserRepository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -51,12 +52,14 @@ public class UserServiceLogic implements UserService {
     @Override
     public User updateUser(User user) {
         if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException(user.getUserId() + " cannot be null");
+            throw new IllegalArgumentException("Invalid User!");
         }
 
         if (!userRepository.existsById(user.getUserId())) {
             throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
         }
+
+        user.setUpdatedAt(LocalDateTime.now());
 
         return userRepository.update(user);
     }
@@ -92,7 +95,7 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("Invalid user!");
         }
 
-        if (newUsername.isBlank() || newUsername.equals(user.getUsername())) {
+        if (newUsername == null || newUsername.isBlank()) {
             throw new IllegalArgumentException("New username cannot be blank!");
         }
 
@@ -114,7 +117,7 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("Invalid user!");
         }
 
-        if (newEmail.isBlank()) {
+        if (newEmail == null || newEmail.isBlank()) {
             throw new IllegalArgumentException("New email cannot be blank!");
         }
 
@@ -136,7 +139,7 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("Invalid user!");
         }
 
-        if (newPassword.isBlank()) {
+        if (newPassword == null || newPassword.isBlank()) {
             throw new IllegalArgumentException("New password cannot be blank!");
         }
 
