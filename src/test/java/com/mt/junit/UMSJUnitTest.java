@@ -98,7 +98,7 @@ public class UMSJUnitTest {
                     mediaService.findMediaById(createdMedia.getMediaId());
 
             var foundUserMedia =
-                    userMediaService.findById(
+                    userMediaService.findUserMediaById(
                             createdUserMedia.getUserMediaId()
                     );
 
@@ -220,7 +220,7 @@ public class UMSJUnitTest {
             );
 
             assertTrue(
-                    userMediaService.findById(
+                    userMediaService.findUserMediaById(
                             createdUserMedia.getUserMediaId()
                     ).isEmpty()
             );

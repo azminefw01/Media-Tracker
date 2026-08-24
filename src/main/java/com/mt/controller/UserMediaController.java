@@ -24,11 +24,11 @@ public class UserMediaController {
     };
 
     public Optional<UserMedia> findById(Long userMediaId) {
-        return userMediaService.findById(userMediaId);
+        return userMediaService.findUserMediaById(userMediaId);
     };
 
     public Optional<UserMedia> findById(Long userId, Long mediaId) {
-        return userMediaService.findById(userId, mediaId);
+        return userMediaService.findUserMediaById(userId, mediaId);
     };
 
     public List<UserMedia> findAllUserMedia() {
