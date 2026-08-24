@@ -34,4 +34,8 @@ public interface UserRepository {
     // Helper method
 
     boolean existsById(Long userId);
+
+    boolean existsByUsername(String username);
+
+    boolean existsByEmail(String email);
 }

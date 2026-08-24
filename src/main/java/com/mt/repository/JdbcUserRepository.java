@@ -180,6 +180,46 @@ public class JdbcUserRepository implements UserRepository {
         }
     }
 
+    @Override
+    public boolean existsByUsername(String username) {
+        String sql = "SELECT 1 FROM users WHERE username = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, username);
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return true;
+                }
+            }
+
+            return false;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to check username availability " + e.getMessage());
+        }
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        String sql = "SELECT 1 FROM users WHERE email = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, email);
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return true;
+                }
+            }
+
+            return false;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to check email availability " + e.getMessage());
+        }
+    }
+
 
     private User mapRowToUser (ResultSet resultSet) throws SQLException{
         Long userId = resultSet.getLong("user_id");

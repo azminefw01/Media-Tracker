@@ -37,7 +37,7 @@ public class UserMediaServiceTest {
             System.out.println("Finding by ID:");
             System.out.println("Found User: " + userService.findUserById(createdUser.getUserId()));
             System.out.println("Found Media: " + mediaService.findMediaById(createdMedia.getMediaId()));
-            System.out.println("Found User-Media " + userMediaService.findById(createdUserMedia.getUserMediaId()));
+            System.out.println("Found User-Media " + userMediaService.findUserMediaById(createdUserMedia.getUserMediaId()));
 
             System.out.println();
 

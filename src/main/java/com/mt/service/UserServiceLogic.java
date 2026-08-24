@@ -22,6 +22,14 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("Username or email or password cannot be blank");
         }
 
+        if (userRepository.existsByUsername(username)) {
+            throw new IllegalArgumentException("Username already exists! Please choose a different username");
+        }
+
+        if (userRepository.existsByEmail(email)) {
+            throw new IllegalArgumentException("This email is taken! Please choose a different email");
+        }
+
         User user = new User(username, email, passwordHash);
 
         return userRepository.save(user);
@@ -90,6 +98,7 @@ public class UserServiceLogic implements UserService {
     }
 
 
+    @Override
     public User changeUsername(User user, String newUsername) {
         if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException("Invalid user!");
@@ -107,11 +116,16 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
         }
 
+        if (userRepository.existsByUsername(newUsername)) {
+            throw new IllegalArgumentException("Username already exists! Please choose a different username");
+        }
+
         user.setUsername(newUsername);
 
         return updateUser(user);
     }
 
+    @Override
     public User changeEmail(User user, String newEmail) {
         if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException("Invalid user!");
@@ -129,11 +143,16 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
         }
 
+        if (userRepository.existsByEmail(newEmail)) {
+            throw new IllegalArgumentException("This email is taken! Please choose a different email");
+        }
+
         user.setEmail(newEmail);
 
         return updateUser(user);
     }
 
+    @Override
     public User changePassword(User user, String newPassword) {
         if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException("Invalid user!");
