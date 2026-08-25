@@ -97,6 +97,46 @@ public class JdbcUserRepository implements UserRepository {
         }
     }
 
+    @Override
+    public Optional<User> findByUsername(String username) {
+        String sql = "SELECT 1 FROM users WHERE username = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, username);
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapRowToUser(rs));
+                }
+            }
+
+            return Optional.empty();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to fetch user " + username + " from database " + e.getMessage());
+        }
+    }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        String sql = "SELECT 1 FROM users WHERE email = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, email);
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapRowToUser(rs));
+                }
+            }
+
+            return Optional.empty();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to fetch user " + email + " from database " + e.getMessage());
+        }
+    }
+
 
     @Override
     public User update(User user) {
@@ -224,7 +264,7 @@ public class JdbcUserRepository implements UserRepository {
     private User mapRowToUser (ResultSet resultSet) throws SQLException{
         Long userId = resultSet.getLong("user_id");
         String username = resultSet.getString("username");
-        String password = resultSet.getString("password_hash");
+        String passwordHash = resultSet.getString("password_hash");
         String email = resultSet.getString("email");
         Timestamp createdAt = resultSet.getTimestamp("created_at");
         Timestamp updatedAt = resultSet.getTimestamp("updated_at");
@@ -233,7 +273,7 @@ public class JdbcUserRepository implements UserRepository {
           userId,
           username,
           email,
-          password,
+          passwordHash,
           createdAt != null ? createdAt.toLocalDateTime() : null,
           updatedAt != null ? updatedAt.toLocalDateTime() : null
         );
