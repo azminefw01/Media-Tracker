@@ -10,18 +10,34 @@ public class UserSession {
     }
 
     public User getCurrentUser() {
+        if (currentUser == null) {
+            throw new IllegalStateException("No User is logged in right now!");
+        }
+
         return currentUser;
     }
 
     public Long getCurrentUserId() {
+        if (currentUser == null) {
+            throw new IllegalStateException("No User is logged in right now!");
+        }
+
         return currentUser.getUserId();
     }
 
     public String getCurrentUserName() {
+        if (currentUser == null) {
+            throw new IllegalStateException("No User is logged in right now!");
+        }
+
         return currentUser.getUsername();
     }
 
     public String getCurrentUserEmail() {
+        if (currentUser == null) {
+            throw new IllegalStateException("No User is logged in right now!");
+        }
+
         return currentUser.getEmail();
     }
 
