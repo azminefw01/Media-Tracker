@@ -17,14 +17,14 @@ public class JdbcUserRepository implements UserRepository {
     @Override
     public User save(User user) {
         String sql = """
-                INSERT INTO users (username, password_hash, email, created_at, updated_at) VALUES (?, ?, ?, ?, ?)
+                INSERT INTO users (username, email, password_hash, created_at, updated_at) VALUES (?, ?, ?, ?, ?)
                 """;
 
         try (PreparedStatement st = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
 
             st.setString(1, user.getUsername());
-            st.setString(2, user.getPasswordHash());
-            st.setString(3, user.getEmail());
+            st.setString(2, user.getEmail());
+            st.setString(3, user.getPasswordHash());
 
             st.setTimestamp(4, java.sql.Timestamp.valueOf(user.getCreatedAt()));
 
@@ -102,16 +102,16 @@ public class JdbcUserRepository implements UserRepository {
     public User update(User user) {
         String sql = """
                 UPDATE users
-                SET username = ?, password_hash = ?, email = ?, updated_at = ? WHERE user_id = ?
+                SET username = ?, email = ?, password_hash = ?, updated_at = ? WHERE user_id = ?
                 """;
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
 
             st.setString(1, user.getUsername());
 
-            st.setString(2, user.getPasswordHash());
+            st.setString(2, user.getEmail());
 
-            st.setString(3, user.getEmail());
+            st.setString(3, user.getPasswordHash());
 
             st.setTimestamp(4, java.sql.Timestamp.valueOf(user.getUpdatedAt()));
 

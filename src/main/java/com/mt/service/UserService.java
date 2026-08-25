@@ -33,5 +33,5 @@ public interface UserService {
 
     User changeEmail(User user, String newEmail);
 
-    User changePassword(User user, String newPassword);
+    User changePassword(User user, String currentPassword, String newPassword);
 }

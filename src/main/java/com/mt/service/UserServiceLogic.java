@@ -2,6 +2,7 @@ package com.mt.service;
 
 import com.mt.model.User;
 import com.mt.repository.UserRepository;
+import com.mt.util.PasswordHasher;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -10,15 +11,17 @@ import java.util.Optional;
 public class UserServiceLogic implements UserService {
 
     private UserRepository userRepository;
+    private PasswordHasher passwordHasher;
 
-    public UserServiceLogic(UserRepository userRepository) {
+    public UserServiceLogic(UserRepository userRepository, PasswordHasher passwordHasher) {
         this.userRepository = userRepository;
+        this.passwordHasher = passwordHasher;
     }
 
 
     @Override
-    public User createUser(String username, String email, String passwordHash) {
-        if (username.isBlank() || email.isBlank() || passwordHash.isBlank()) {
+    public User createUser(String username, String email, String password) {
+        if (username.isBlank() || email.isBlank() || password.isBlank()) {
             throw new IllegalArgumentException("Username or email or password cannot be blank");
         }
 
@@ -29,6 +32,8 @@ public class UserServiceLogic implements UserService {
         if (userRepository.existsByEmail(email)) {
             throw new IllegalArgumentException("This email is taken! Please choose a different email");
         }
+
+        String passwordHash = passwordHasher.hashPassword(password);
 
         User user = new User(username, email, passwordHash);
 
@@ -112,10 +117,6 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("New username cannot be the same as the old username!");
         }
 
-        if (!userRepository.existsById(user.getUserId())) {
-            throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
-        }
-
         if (userRepository.existsByUsername(newUsername)) {
             throw new IllegalArgumentException("Username already exists! Please choose a different username");
         }
@@ -139,10 +140,6 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("New email cannot be the same as the old email!");
         }
 
-        if (!userRepository.existsById(user.getUserId())) {
-            throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
-        }
-
         if (userRepository.existsByEmail(newEmail)) {
             throw new IllegalArgumentException("This email is taken! Please choose a different email");
         }
@@ -153,20 +150,30 @@ public class UserServiceLogic implements UserService {
     }
 
     @Override
-    public User changePassword(User user, String newPassword) {
+    public User changePassword(User user, String currentPassword, String newPassword) {
         if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException("Invalid user!");
+        }
+
+        if (currentPassword == null || currentPassword.isBlank()) {
+            throw new IllegalArgumentException("Current password cannot be blank!");
         }
 
         if (newPassword == null || newPassword.isBlank()) {
             throw new IllegalArgumentException("New password cannot be blank!");
         }
 
-        if (newPassword.equals(user.getPasswordHash())) {
-            throw new IllegalArgumentException("New password cannot be the same as the old password");
+        if (!passwordHasher.validatePassword(currentPassword, user.getPasswordHash())) {
+            throw new IllegalArgumentException("Current password is incorrect!");
         }
 
-        user.setPasswordHash(newPassword);
+        if (passwordHasher.validatePassword(newPassword, user.getPasswordHash())) {
+            throw new IllegalArgumentException("New password cannot be the same as the old password!");
+        }
+
+        String newPasswordHash = passwordHasher.hashPassword(newPassword);
+
+        user.setPasswordHash(newPasswordHash);
 
         return updateUser(user);
     }
