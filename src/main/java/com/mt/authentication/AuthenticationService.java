@@ -1,8 +1,6 @@
-package com.mt.service;
+package com.mt.authentication;
 
 import com.mt.model.User;
-
-import java.util.Optional;
 
 public interface AuthenticationService {
 

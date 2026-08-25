@@ -1,10 +1,9 @@
-package com.mt.service;
+package com.mt.authentication;
 
 import com.mt.model.User;
 import com.mt.repository.UserRepository;
 import com.mt.util.PasswordHasher;
 
-import javax.naming.AuthenticationException;
 import java.util.Optional;
 
 public class AuthenticationServiceLogic implements AuthenticationService {

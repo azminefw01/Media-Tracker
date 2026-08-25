@@ -99,7 +99,7 @@ public class JdbcUserRepository implements UserRepository {
 
     @Override
     public Optional<User> findByUsername(String username) {
-        String sql = "SELECT 1 FROM users WHERE username = ?";
+        String sql = "SELECT * FROM users WHERE username = ?";
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
             st.setString(1, username);
