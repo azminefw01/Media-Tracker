@@ -10,10 +10,6 @@ public class UserSession {
     }
 
     public User getCurrentUser() {
-        if (currentUser == null) {
-            throw new IllegalStateException("No User is logged in right now!");
-        }
-
         return currentUser;
     }
 
@@ -25,7 +21,7 @@ public class UserSession {
         return currentUser.getUserId();
     }
 
-    public String getCurrentUserName() {
+    public String getCurrentUserUsername() {
         if (currentUser == null) {
             throw new IllegalStateException("No User is logged in right now!");
         }
