@@ -23,6 +23,10 @@ public interface MediaRepository {
 
     List<Media> findByMediaType(MediaType mediaType);
 
+    List<Media> findByTitle(String title);
+
+    List<Media> findByTitleAndMediaType(String title, MediaType mediaType);
+
 
     // U
 
@@ -40,7 +44,11 @@ public interface MediaRepository {
 
     boolean existsById(long id);
 
+    boolean existsByTitle(String title);
+
     boolean existsByMediaType(MediaType mediaType);
+
+    boolean existsByTitleAndMediaType(String title, MediaType mediaType);
 
 
     //List<Media> findMediaByUser(Long userId);

@@ -114,6 +114,51 @@ public class JdbcMediaRepository implements MediaRepository {
         }
     }
 
+    @Override
+    public List<Media> findByTitle(String title) {
+        String sql = "SELECT * FROM medias WHERE title LIKE ?";
+
+        List<Media> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, title.toLowerCase());
+
+            try (ResultSet rs = st.executeQuery()) {
+                while(rs.next()) {
+                    list.add(mapRowToMedia(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find medias by title! " + e.getMessage());
+        }
+
+        return list;
+    }
+
+    @Override
+    public List<Media> findByTitleAndMediaType(String title, MediaType mediaType) {
+        String sql = "SELECT * FROM medias WHERE title LIKE ? AND media_type = ?";
+
+        List<Media> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, title.toLowerCase());
+            st.setString(2, mediaType.name());
+
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRowToMedia(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find medias by title and media type! " + e.getMessage());
+        }
+
+        return list;
+    }
+
 
     @Override
     public Media update(Media media) {
@@ -191,6 +236,26 @@ public class JdbcMediaRepository implements MediaRepository {
     }
 
     @Override
+    public boolean existsByTitle(String title) {
+        String sql = "SELECT 1 FROM medias WHERE title = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, title.toLowerCase());
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return true;
+                }
+            }
+
+            return false;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find media by title! " + e.getMessage());
+        }
+    }
+
+    @Override
     public boolean existsByMediaType(MediaType mediaType) {
         String sql = "SELECT 1 FROM medias WHERE media_type = ?";
 
@@ -203,6 +268,27 @@ public class JdbcMediaRepository implements MediaRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException("Unable to find media by media type! " + e.getMessage());
+        }
+    }
+
+    @Override
+    public boolean existsByTitleAndMediaType(String title, MediaType mediaType) {
+        String sql = "SELECT 1 FROM medias WHERE title = ? AND media_type = ?";
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setString(1, title.toLowerCase());
+            st.setString(2,mediaType.name());
+
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    return  true;
+                }
+            }
+
+            return false;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find media by title and media type! " + e.getMessage());
         }
     }
 

@@ -22,6 +22,10 @@ public class MediaServiceLogic implements MediaService {
             throw new IllegalArgumentException("Title and mediaType are required!");
         }
 
+        if (mediaRepository.existsByTitleAndMediaType(title, mediaType)) {
+            throw new IllegalArgumentException("Media already exists!");
+        }
+
         Media media = new Media(title, mediaType);
 
         return mediaRepository.save(media);
