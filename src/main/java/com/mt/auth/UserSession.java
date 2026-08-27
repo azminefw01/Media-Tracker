@@ -1,4 +1,4 @@
-package com.mt.authentication;
+package com.mt.auth;
 
 import com.mt.model.User;
 

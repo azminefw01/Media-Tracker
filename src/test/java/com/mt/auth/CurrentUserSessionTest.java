@@ -1,4 +1,4 @@
-package com.mt.authentication;
+package com.mt.auth;
 
 import com.mt.config.DatabaseConnection;
 import com.mt.model.User;
@@ -10,35 +10,48 @@ import com.mt.util.BCryptPasswordHasher;
 import com.mt.util.PasswordHasher;
 
 import java.sql.Connection;
-import java.util.Scanner;
 
-public class LoginTest {
+public class CurrentUserSessionTest {
     public static void main(String[] args) {
         try (Connection connection = DatabaseConnection.getConnection()) {
             UserRepository userRepository = new JdbcUserRepository(connection);
             PasswordHasher passwordHasher = new BCryptPasswordHasher();
             UserService userService = new UserServiceLogic(userRepository, passwordHasher);
             AuthenticationService authenticationService = new AuthenticationServiceLogic(userRepository, passwordHasher);
-            Scanner scanner = new Scanner(System.in);
 
             User user = userService.createUser("Tester", "test@test.com", "Secret123!");
 
-            System.out.println(user);
-
-            System.out.println("Password: " + user.getPasswordHash());
+            System.out.println("Created user: " + user);
 
             System.out.println();
 
-            System.out.println("Enter Username: ");
-            String username = scanner.nextLine();
-            System.out.println("Enter Password: ");
-            String password = scanner.nextLine();
+            System.out.println("Logging in...");
 
-            User authenticated = authenticationService.login(username, password);
+            User authenticated = authenticationService.login("Tester", "Secret123!");
+
+            UserSession currentUser = new UserSession(authenticated);
 
             System.out.println();
 
-            System.out.println("Authenticated User: " + authenticated);
+            System.out.println("Logged in? : " + currentUser.isLoggedIn());
+
+            System.out.println();
+
+            System.out.println("Current User: " + currentUser.getCurrentUser());
+
+            System.out.println();
+
+            currentUser.logout();
+
+            System.out.println("Logging out...");
+
+            System.out.println();
+
+            System.out.println("Logged in? : " + currentUser.isLoggedIn());
+
+            System.out.println();
+
+            System.out.println("Current User: " + currentUser.getCurrentUser());
 
         } catch (Exception e) {
             e.printStackTrace();

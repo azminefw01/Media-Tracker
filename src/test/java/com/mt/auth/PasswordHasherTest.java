@@ -1,4 +1,4 @@
-package com.mt.authentication;
+package com.mt.auth;
 
 import com.mt.config.DatabaseConnection;
 import com.mt.model.User;
@@ -10,7 +10,6 @@ import com.mt.util.BCryptPasswordHasher;
 import com.mt.util.PasswordHasher;
 
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.Scanner;
 
 

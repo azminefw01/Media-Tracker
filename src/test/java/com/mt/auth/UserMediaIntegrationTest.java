@@ -1,4 +1,4 @@
-package com.mt.authentication;
+package com.mt.auth;
 
 import com.mt.config.DatabaseConnection;
 import com.mt.model.Media;
