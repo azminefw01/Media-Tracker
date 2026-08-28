@@ -61,17 +61,17 @@ public interface UserMediaService {
     UserMedia backlogMedia(UserMedia userMedia);
 
 
-    UserMedia startMedia(Long userMediaId);
-
-    UserMedia pauseMedia(Long userMediaId);
-
-    UserMedia dropMedia(Long userMediaId);
-
-    UserMedia resumeMedia(Long userMediaId);
-
-    UserMedia completeMedia(Long userMediaId);
-
-    UserMedia replayMedia(Long userMediaId);
-
-    UserMedia backlogMedia(Long userMediaId);
+//    UserMedia startMedia(Long userMediaId);
+//
+//    UserMedia pauseMedia(Long userMediaId);
+//
+//    UserMedia dropMedia(Long userMediaId);
+//
+//    UserMedia resumeMedia(Long userMediaId);
+//
+//    UserMedia completeMedia(Long userMediaId);
+//
+//    UserMedia replayMedia(Long userMediaId);
+//
+//    UserMedia backlogMedia(Long userMediaId);
 }

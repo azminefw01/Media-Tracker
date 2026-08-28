@@ -55,31 +55,31 @@ public class UserMediaController {
         return userMediaService.existsById(userMediaId);
     };
 
-    public UserMedia startMedia(Long userMediaId) {
-        return userMediaService.startMedia(userMediaId);
-    };
-
-    public UserMedia pauseMedia(Long userMediaId) {
-        return userMediaService.pauseMedia(userMediaId);
-    };
-
-    public UserMedia dropMedia(Long userMediaId) {
-        return userMediaService.dropMedia(userMediaId);
-    };
-
-    public UserMedia resumeMedia(Long userMediaId) {
-        return userMediaService.resumeMedia(userMediaId);
-    };
-
-    public UserMedia completeMedia(Long userMediaId) {
-        return userMediaService.completeMedia(userMediaId);
-    };
-
-    public UserMedia replayMedia(Long userMediaId) {
-        return userMediaService.replayMedia(userMediaId);
-    };
-
-    public UserMedia backlogMedia(Long userMediaId) {
-        return userMediaService.backlogMedia(userMediaId);
-    };
+//    public UserMedia startMedia(Long userMediaId) {
+//        return userMediaService.startMedia(userMediaId);
+//    };
+//
+//    public UserMedia pauseMedia(Long userMediaId) {
+//        return userMediaService.pauseMedia(userMediaId);
+//    };
+//
+//    public UserMedia dropMedia(Long userMediaId) {
+//        return userMediaService.dropMedia(userMediaId);
+//    };
+//
+//    public UserMedia resumeMedia(Long userMediaId) {
+//        return userMediaService.resumeMedia(userMediaId);
+//    };
+//
+//    public UserMedia completeMedia(Long userMediaId) {
+//        return userMediaService.completeMedia(userMediaId);
+//    };
+//
+//    public UserMedia replayMedia(Long userMediaId) {
+//        return userMediaService.replayMedia(userMediaId);
+//    };
+//
+//    public UserMedia backlogMedia(Long userMediaId) {
+//        return userMediaService.backlogMedia(userMediaId);
+//    };
 }
