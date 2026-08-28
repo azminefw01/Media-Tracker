@@ -13,6 +13,8 @@ public interface UserMediaService {
 
     UserMedia createUserMedia(UserMedia userMedia);
 
+    UserMedia createUserMedia(Media media);
+
 
     // R
 
