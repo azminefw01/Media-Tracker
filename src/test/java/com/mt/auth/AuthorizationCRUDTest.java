@@ -45,15 +45,21 @@ public class AuthorizationCRUDTest {
             UserMediaService bobUMS = new UserMediaServiceLogic(userMediaRepository, bobCurrentUser, bobAuthorized);
 
             Media spiderman = mediaService.createMedia("Spider-Man: Brand New Day", MediaType.MOVIE);
-            Media witcher = mediaService.createMedia("The Witcher 3", MediaType.GAME);
             Media sherlock = mediaService.createMedia("Sherlock Holmes: The Hound of Baskerville", MediaType.BOOK);
+            Media witcher = mediaService.createMedia("The Witcher 3", MediaType.GAME);
             Media odyssey = mediaService.createMedia("The Odyssey", MediaType.MOVIE);
+
+            System.out.println("Created Media");
+            mediaRepository.findAll()
+                    .stream().forEach(System.out::println);
+
+            System.out.println();
 
             System.out.println("Test A [Creation]");
 
             System.out.println("Sub-Test 1: Alice creating a User-Media for her own library");
             try {
-                UserMedia alice1 = aliceUMS.createUserMedia(new UserMedia(alice.getUserId(), spiderman.getMediaId()));
+                UserMedia alice1 = aliceUMS.createUserMedia(spiderman);
                 System.out.println("[SUCCESS] Successfully Created User-Meda for her own library");
             } catch (AuthorizationException e) {
                 System.out.println("[FAIL] Failed to create User-Media for her own library");
@@ -71,11 +77,19 @@ public class AuthorizationCRUDTest {
 
             System.out.println();
 
-            System.out.println("Test B [Reading]");
+            UserMedia alice2 = aliceUMS.createUserMedia(sherlock);
+            UserMedia bob1 = bobUMS.createUserMedia(witcher);
+            UserMedia bob2 = bobUMS.createUserMedia(odyssey);
 
-            UserMedia bob1 = bobUMS.createUserMedia(new UserMedia(bob.getUserId(), witcher.getMediaId()));
-            UserMedia alice2 = aliceUMS.createUserMedia(new UserMedia(alice.getUserId(), sherlock.getMediaId()));
-            UserMedia bob2 = bobUMS.createUserMedia(new UserMedia(bob.getUserId(), odyssey.getMediaId()));
+            System.out.println("Admin test - All User-Media");
+
+            aliceUMS.findAllUserMedia()
+                    .stream()
+                    .forEach(System.out::println);
+
+            System.out.println();
+
+            System.out.println("Test B [Reading]");
 
             System.out.println("Sub-test 3: Alice requesting her own User-Media");
             try {
@@ -168,6 +182,9 @@ public class AuthorizationCRUDTest {
                 System.out.println("[FAIL] Result: " + result + " | Alice incorrectly deleted Bob's User-Media");
             } catch (AuthorizationException e) {
                 System.out.println("[SUCCESS] Alice failed to delete Bob's User-Media");
+                if (bobUMS.findUserMediaById(witcher.getMediaId()).isPresent()) {
+                    System.out.println("In addition, Bob's User-Media was not deleted from the record!");
+                }
             }
 
         } catch (Exception e) {

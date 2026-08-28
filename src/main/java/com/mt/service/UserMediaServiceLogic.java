@@ -60,7 +60,7 @@ public class UserMediaServiceLogic implements UserMediaService {
         }
 
         if (currentUser == null || currentUser.getUserId() == null) {
-            throw new IllegalArgumentException("CurrentUser must not be null!");
+            throw new IllegalArgumentException("Current User must not be null!");
         }
 
         if (userMediaRepository.existsById(currentUser.getUserId(), media.getMediaId())) {
