@@ -9,8 +9,16 @@ public class UserSession {
         this.currentUser = currentUser;
     }
 
+    public UserSession() {
+        this.currentUser = null;
+    }
+
     public User getCurrentUser() {
         return currentUser;
+    }
+
+    public void setCurrentUser(User currentUser) {
+        this.currentUser = currentUser;
     }
 
     public Long getCurrentUserId() {
@@ -35,6 +43,14 @@ public class UserSession {
         }
 
         return currentUser.getEmail();
+    }
+
+    public void login (User user) {
+        if (user == null) {
+            throw new IllegalArgumentException("User cannot be null!");
+        }
+
+        this.currentUser = user;
     }
 
     public void logout() {

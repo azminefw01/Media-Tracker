@@ -19,19 +19,19 @@ public interface UserService {
 
 
     // U
-    User updateUser (User user);
+//    User updateCurrentUser (User currentUser);
 
 
     // D
     boolean  deleteCurrentUser();
 
-    boolean deleteUserByUser(User user);
+//    boolean deleteUserByUser(User user);
 
 
     // Action methods
-    User changeUsername(User user, String newUsername);
+    User changeUsername(String newUsername);
 
-    User changeEmail(User user, String newEmail);
+    User changeEmail(String newEmail);
 
-    User changePassword(User user, String currentPassword, String newPassword);
+    User changePassword(String currentPassword, String newPassword);
 }

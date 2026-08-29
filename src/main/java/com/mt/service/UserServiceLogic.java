@@ -16,15 +16,20 @@ public class UserServiceLogic implements UserService {
     private UserRepository userRepository;
     private PasswordHasher passwordHasher;
     private UserSession userSession;
-    private AuthorizationService authorizationService;
 
-    public UserServiceLogic(UserRepository userRepository, PasswordHasher passwordHasher,  UserSession userSession, AuthorizationService authorizationService) {
+    public UserServiceLogic(UserRepository userRepository, PasswordHasher passwordHasher) {
+        this.userRepository = userRepository;
+        this.passwordHasher = passwordHasher;
+    }
+
+    public UserServiceLogic(UserRepository userRepository, PasswordHasher passwordHasher,  UserSession userSession) {
         this.userRepository = userRepository;
         this.passwordHasher = passwordHasher;
         this.userSession = userSession;
-        this.authorizationService = authorizationService;
     }
 
+
+    // C
 
     @Override
     public User createUser(String username, String email, String password) {
@@ -47,6 +52,8 @@ public class UserServiceLogic implements UserService {
         return userRepository.save(user);
     }
 
+
+    // R
 
     @Override
     public Optional<User> findUserById(Long userId) {
@@ -73,25 +80,24 @@ public class UserServiceLogic implements UserService {
     }
 
 
-    @Override
-    public User updateUser(User user) {
-        if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException("Invalid User!");
+    // U
+
+    private User updateCurrentUser(User currentUser) {
+        if (currentUser == null) {
+            throw new IllegalArgumentException("User cannot be null!");
         }
 
-        if (!userRepository.existsById(user.getUserId())) {
-            throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
-        }
+        currentUser.setUpdatedAt(LocalDateTime.now());
 
-        User existingUser = userRepository.findById(user.getUserId()).orElse(null);
+        User updatedUser = userRepository.update(currentUser);
 
-        authorizationService.requireOwner(existingUser);
+        userSession.setCurrentUser(updatedUser);
 
-        user.setUpdatedAt(LocalDateTime.now());
-
-        return userRepository.update(user);
+        return updatedUser;
     }
 
+
+    // D
 
     @Override
     public boolean deleteCurrentUser() {
@@ -108,41 +114,42 @@ public class UserServiceLogic implements UserService {
         return userRepository.deleteById(currentUser.getUserId());
     }
 
+//    @Override
+//    public boolean deleteUserByUser(User user) {
+//        // Will turn this into admin operation
+//
+//        if (user == null || user.getUserId() == null) {
+//            throw new IllegalArgumentException("Invalid user");
+//        }
+//
+//        if (!userRepository.existsById(user.getUserId())) {
+//            throw new IllegalArgumentException("Failed to delete user  " + user.getUsername());
+//        }
+//
+//        if (userSession.getCurrentUser() == null || userSession.getCurrentUserId() == null) {
+//            throw new AuthorizationException("No user is lopgged in!");
+//        }
+//
+//        return userRepository.deleteByUser(user);
+//    }
+
+
+    // Action methods
+
     @Override
-    public boolean deleteUserByUser(User user) {
-        // Will turn this into admin operation
-
-        if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException("Invalid user");
+    public User changeUsername(String newUsername) {
+        if (userSession.getCurrentUser() == null) {
+            throw new AuthorizationException("No user logged in!");
         }
 
-        if (!userRepository.existsById(user.getUserId())) {
-            throw new IllegalArgumentException("Failed to delete user  " + user.getUsername());
-        }
-
-        if (userSession.getCurrentUser() == null || userSession.getCurrentUserId() == null) {
-            throw new AuthorizationException("No user is lopgged in!");
-        }
-
-        authorizationService.requireOwner(user);
-
-        return userRepository.deleteByUser(user);
-    }
-
-
-    @Override
-    public User changeUsername(User user, String newUsername) {
-        if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException("Invalid user!");
-        }
+        User currentUser = userRepository.findById(userSession.getCurrentUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User not found!"));
 
         if (newUsername == null || newUsername.isBlank()) {
             throw new IllegalArgumentException("New username cannot be blank!");
         }
 
-        authorizationService.requireOwner(user);
-
-        if (newUsername.equals(user.getUsername())) {
+        if (newUsername.equals(currentUser.getUsername())) {
             throw new IllegalArgumentException("New username cannot be the same as the old username!");
         }
 
@@ -150,24 +157,25 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("Username already exists! Please choose a different username");
         }
 
-        user.setUsername(newUsername);
+        currentUser.setUsername(newUsername);
 
-        return updateUser(user);
+        return updateCurrentUser(currentUser);
     }
 
     @Override
-    public User changeEmail(User user, String newEmail) {
-        if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException("Invalid user!");
+    public User changeEmail(String newEmail) {
+        if (userSession.getCurrentUser() == null) {
+            throw new AuthorizationException("No user logged in!");
         }
+
+        User currentUser = userRepository.findById(userSession.getCurrentUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User not found!"));
 
         if (newEmail == null || newEmail.isBlank()) {
             throw new IllegalArgumentException("New email cannot be blank!");
         }
 
-        authorizationService.requireOwner(user);
-
-        if (newEmail.equals(user.getEmail())) {
+        if (newEmail.equals(currentUser.getEmail())) {
             throw new IllegalArgumentException("New email cannot be the same as the old email!");
         }
 
@@ -175,16 +183,19 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("This email is taken! Please choose a different email");
         }
 
-        user.setEmail(newEmail);
+        currentUser.setEmail(newEmail);
 
-        return updateUser(user);
+        return updateCurrentUser(currentUser);
     }
 
     @Override
-    public User changePassword(User user, String currentPassword, String newPassword) {
-        if (user == null || user.getUserId() == null) {
-            throw new IllegalArgumentException("Invalid user!");
+    public User changePassword(String currentPassword, String newPassword) {
+        if (userSession.getCurrentUser() == null) {
+            throw new AuthorizationException("No user logged in!");
         }
+
+        User currentUser = userRepository.findById(userSession.getCurrentUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User not found!"));
 
         if (currentPassword == null || currentPassword.isBlank()) {
             throw new IllegalArgumentException("Current password cannot be blank!");
@@ -194,20 +205,18 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("New password cannot be blank!");
         }
 
-        authorizationService.requireOwner(user);
-
-        if (!passwordHasher.validatePassword(currentPassword, user.getPasswordHash())) {
+        if (!passwordHasher.validatePassword(currentPassword, currentUser.getPasswordHash())) {
             throw new IllegalArgumentException("Current password is incorrect!");
         }
 
-        if (passwordHasher.validatePassword(newPassword, user.getPasswordHash())) {
+        if (passwordHasher.validatePassword(newPassword, currentUser.getPasswordHash())) {
             throw new IllegalArgumentException("New password cannot be the same as the old password!");
         }
 
         String newPasswordHash = passwordHasher.hashPassword(newPassword);
 
-        user.setPasswordHash(newPasswordHash);
+        currentUser.setPasswordHash(newPasswordHash);
 
-        return updateUser(user);
+        return updateCurrentUser(currentUser);
     }
 }

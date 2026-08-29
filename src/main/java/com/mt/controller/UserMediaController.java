@@ -15,8 +15,8 @@ public class UserMediaController {
         this.userMediaService = userMediaService;
     }
 
-    public UserMedia createUserMedia(UserMedia userMedia) {
-        return userMediaService.createUserMedia(userMedia);
+    public UserMedia createUserMedia(Media media) {
+        return userMediaService.createUserMedia(media);
     };
 
     public UserMedia updateUserMedia(UserMedia userMedia) {
