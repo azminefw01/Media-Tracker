@@ -23,7 +23,7 @@ public interface UserService {
 
 
     // D
-    boolean  deleteUserById(Long userId);
+    boolean  deleteCurrentUser();
 
     boolean deleteUserByUser(User user);
 

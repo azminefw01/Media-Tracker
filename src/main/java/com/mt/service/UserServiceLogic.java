@@ -1,5 +1,8 @@
 package com.mt.service;
 
+import com.mt.auth.AuthorizationException;
+import com.mt.auth.AuthorizationService;
+import com.mt.auth.UserSession;
 import com.mt.model.User;
 import com.mt.repository.UserRepository;
 import com.mt.util.PasswordHasher;
@@ -12,10 +15,14 @@ public class UserServiceLogic implements UserService {
 
     private UserRepository userRepository;
     private PasswordHasher passwordHasher;
+    private UserSession userSession;
+    private AuthorizationService authorizationService;
 
-    public UserServiceLogic(UserRepository userRepository, PasswordHasher passwordHasher) {
+    public UserServiceLogic(UserRepository userRepository, PasswordHasher passwordHasher,  UserSession userSession, AuthorizationService authorizationService) {
         this.userRepository = userRepository;
         this.passwordHasher = passwordHasher;
+        this.userSession = userSession;
+        this.authorizationService = authorizationService;
     }
 
 
@@ -43,6 +50,8 @@ public class UserServiceLogic implements UserService {
 
     @Override
     public Optional<User> findUserById(Long userId) {
+        // Will turn this into an admin operation
+
         if (userId == null) {
             throw new IllegalArgumentException("UserId cannot be null!");
         }
@@ -52,6 +61,8 @@ public class UserServiceLogic implements UserService {
 
     @Override
     public List<User> findAllUsers() {
+        // Will turn this into an admin operation
+
         List<User> userList = userRepository.findAll();
 
         if (userList.isEmpty()) {
@@ -72,6 +83,10 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("User with ID " + user.getUserId() + " does not exist");
         }
 
+        User existingUser = userRepository.findById(user.getUserId()).orElse(null);
+
+        authorizationService.requireOwner(existingUser);
+
         user.setUpdatedAt(LocalDateTime.now());
 
         return userRepository.update(user);
@@ -79,18 +94,24 @@ public class UserServiceLogic implements UserService {
 
 
     @Override
-    public boolean deleteUserById(Long userId) {
-        boolean deleted = userRepository.deleteById(userId);
+    public boolean deleteCurrentUser() {
+        User currentUser = userSession.getCurrentUser();
 
-        if (!deleted) {
-            throw new IllegalArgumentException("User with ID " + userId + " does not exist");
+        if (currentUser == null || currentUser.getUserId() == null) {
+            throw new AuthorizationException("You are not logged in!");
         }
 
-        return true;
+        if (!userRepository.existsById(currentUser.getUserId())) {
+            throw new IllegalArgumentException("User with ID " + currentUser.getUserId() + " does not exist");
+        }
+
+        return userRepository.deleteById(currentUser.getUserId());
     }
 
     @Override
     public boolean deleteUserByUser(User user) {
+        // Will turn this into admin operation
+
         if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException("Invalid user");
         }
@@ -98,6 +119,12 @@ public class UserServiceLogic implements UserService {
         if (!userRepository.existsById(user.getUserId())) {
             throw new IllegalArgumentException("Failed to delete user  " + user.getUsername());
         }
+
+        if (userSession.getCurrentUser() == null || userSession.getCurrentUserId() == null) {
+            throw new AuthorizationException("No user is lopgged in!");
+        }
+
+        authorizationService.requireOwner(user);
 
         return userRepository.deleteByUser(user);
     }
@@ -112,6 +139,8 @@ public class UserServiceLogic implements UserService {
         if (newUsername == null || newUsername.isBlank()) {
             throw new IllegalArgumentException("New username cannot be blank!");
         }
+
+        authorizationService.requireOwner(user);
 
         if (newUsername.equals(user.getUsername())) {
             throw new IllegalArgumentException("New username cannot be the same as the old username!");
@@ -135,6 +164,8 @@ public class UserServiceLogic implements UserService {
         if (newEmail == null || newEmail.isBlank()) {
             throw new IllegalArgumentException("New email cannot be blank!");
         }
+
+        authorizationService.requireOwner(user);
 
         if (newEmail.equals(user.getEmail())) {
             throw new IllegalArgumentException("New email cannot be the same as the old email!");
@@ -162,6 +193,8 @@ public class UserServiceLogic implements UserService {
         if (newPassword == null || newPassword.isBlank()) {
             throw new IllegalArgumentException("New password cannot be blank!");
         }
+
+        authorizationService.requireOwner(user);
 
         if (!passwordHasher.validatePassword(currentPassword, user.getPasswordHash())) {
             throw new IllegalArgumentException("Current password is incorrect!");

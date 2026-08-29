@@ -11,7 +11,7 @@ public interface UserMediaService {
 
     // C
 
-    UserMedia createUserMedia(UserMedia userMedia);
+    // UserMedia createUserMedia(UserMedia userMedia);
 
     UserMedia createUserMedia(Media media);
 

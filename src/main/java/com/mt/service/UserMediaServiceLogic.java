@@ -31,25 +31,25 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     // C
 
-    @Override
-    public UserMedia createUserMedia(UserMedia userMedia) {
-        if (userMedia == null) {
-            throw new IllegalArgumentException("UserMedia must not be null");
-        }
-
-        if (userMedia.getUserId() == null || userMedia.getMediaId() == null) {
-            throw new IllegalArgumentException("Media Id and User id can't be null!");
-        }
-
-        authorizationService.requireOwner(userMedia);
-
-        if (userMediaRepository.existsById(userMedia.getUserId(), userMedia.getMediaId())) {
-            throw new IllegalArgumentException("The Media is already in the User's library!");
-        }
-
-        return userMediaRepository.save(userMedia.getUserId(), userMedia.getMediaId());
-
-    }
+//    @Override
+//    public UserMedia createUserMedia(UserMedia userMedia) {
+//        if (userMedia == null) {
+//            throw new IllegalArgumentException("UserMedia must not be null");
+//        }
+//
+//        if (userMedia.getUserId() == null || userMedia.getMediaId() == null) {
+//            throw new IllegalArgumentException("Media Id and User id can't be null!");
+//        }
+//
+//        authorizationService.requireOwner(userMedia);
+//
+//        if (userMediaRepository.existsById(userMedia.getUserId(), userMedia.getMediaId())) {
+//            throw new IllegalArgumentException("The Media is already in the User's library!");
+//        }
+//
+//        return userMediaRepository.save(userMedia.getUserId(), userMedia.getMediaId());
+//
+//    }
 
     @Override
     public UserMedia createUserMedia(Media media) {
@@ -60,7 +60,7 @@ public class UserMediaServiceLogic implements UserMediaService {
         }
 
         if (currentUser == null || currentUser.getUserId() == null) {
-            throw new IllegalArgumentException("Current User must not be null!");
+            throw new AuthorizationException("Current User must not be null!");
         }
 
         if (userMediaRepository.existsById(currentUser.getUserId(), media.getMediaId())) {
