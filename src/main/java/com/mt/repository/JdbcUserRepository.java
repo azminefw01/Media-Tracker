@@ -164,7 +164,7 @@ public class JdbcUserRepository implements UserRepository {
             }
 
         } catch (SQLException e) {
-            throw new RuntimeException("Unable to update user " + user.getUserId() + " " + e.getMessage());
+            throw new RuntimeException("Unable to update user " + user.getUserId(), e);
         }
 
         return user;

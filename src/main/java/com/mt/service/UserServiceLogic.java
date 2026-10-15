@@ -33,6 +33,10 @@ public class UserServiceLogic implements UserService {
 
     @Override
     public User createUser(String username, String email, String password) {
+        if (username == null || email == null || password == null) {
+            throw new IllegalArgumentException("Username or email or password cannot be null!");
+        }
+
         if (username.isBlank() || email.isBlank() || password.isBlank()) {
             throw new IllegalArgumentException("Username or email or password cannot be blank");
         }
@@ -73,10 +77,11 @@ public class UserServiceLogic implements UserService {
         List<User> userList = userRepository.findAll();
 
         if (userList.isEmpty()) {
-            throw new IllegalArgumentException("No users found!");
+            System.out.println("No users found in the database!");
+            return userList;
         }
 
-        return userRepository.findAll();
+        return userList;
     }
 
 
@@ -90,6 +95,10 @@ public class UserServiceLogic implements UserService {
         currentUser.setUpdatedAt(LocalDateTime.now());
 
         User updatedUser = userRepository.update(currentUser);
+
+        if (updatedUser == null) {
+            throw new IllegalStateException("No user found!");
+        }
 
         userSession.setCurrentUser(updatedUser);
 
@@ -111,7 +120,12 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("User with ID " + currentUser.getUserId() + " does not exist");
         }
 
-        return userRepository.deleteById(currentUser.getUserId());
+        if (userRepository.deleteById(currentUser.getUserId())) {
+            userSession.logout();
+            return true;
+        }
+
+        return false;
     }
 
 //    @Override
@@ -146,7 +160,7 @@ public class UserServiceLogic implements UserService {
                 .orElseThrow(() -> new IllegalArgumentException("User not found!"));
 
         if (newUsername == null || newUsername.isBlank()) {
-            throw new IllegalArgumentException("New username cannot be blank!");
+            throw new IllegalArgumentException("New username cannot be empty!");
         }
 
         if (newUsername.equals(currentUser.getUsername())) {
@@ -172,7 +186,7 @@ public class UserServiceLogic implements UserService {
                 .orElseThrow(() -> new IllegalArgumentException("User not found!"));
 
         if (newEmail == null || newEmail.isBlank()) {
-            throw new IllegalArgumentException("New email cannot be blank!");
+            throw new IllegalArgumentException("New email cannot be empty!");
         }
 
         if (newEmail.equals(currentUser.getEmail())) {
@@ -198,7 +212,7 @@ public class UserServiceLogic implements UserService {
                 .orElseThrow(() -> new IllegalArgumentException("User not found!"));
 
         if (currentPassword == null || currentPassword.isBlank()) {
-            throw new IllegalArgumentException("Current password cannot be blank!");
+            throw new IllegalArgumentException("Current password cannot be empty!");
         }
 
         if (newPassword == null || newPassword.isBlank()) {
