@@ -189,6 +189,7 @@ public class UserServiceLogic implements UserService {
             throw new IllegalArgumentException("New email cannot be empty!");
         }
 
+
         if (newEmail.equals(currentUser.getEmail())) {
             throw new IllegalArgumentException("New email cannot be the same as the old email!");
         }

@@ -140,34 +140,62 @@ public class JdbcUserRepository implements UserRepository {
 
     @Override
     public User update(User user) {
-        String sql = """
-                UPDATE users
-                SET username = ?, email = ?, password_hash = ?, updated_at = ? WHERE user_id = ?
-                """;
+        // 1. Validate the incoming object
+        if (user == null) {
+            throw new IllegalArgumentException("User cannot be null!");
+        }
 
+        if (user.getUserId() == null) {
+            throw new IllegalArgumentException("User ID cannot be null!");
+        }
+
+        if (user.getUpdatedAt() == null) {
+            throw new IllegalArgumentException("Updated timestamp cannot be null!");
+        }
+
+        String sql = """
+            UPDATE users
+            SET username = ?,
+                email = ?,
+                password_hash = ?,
+                updated_at = ?
+            WHERE user_id = ?
+            """;
+
+        Long userId = user.getUserId();
+
+        // 2. Execute the database update
         try (PreparedStatement st = connection.prepareStatement(sql)) {
 
             st.setString(1, user.getUsername());
-
             st.setString(2, user.getEmail());
-
             st.setString(3, user.getPasswordHash());
-
-            st.setTimestamp(4, java.sql.Timestamp.valueOf(user.getUpdatedAt()));
-
-            st.setLong(5, user.getUserId());
+            st.setTimestamp(4,
+                    java.sql.Timestamp.valueOf(user.getUpdatedAt()));
+            st.setLong(5, userId);
 
             int affectedRows = st.executeUpdate();
 
-            if (affectedRows == 0) {
-                throw new RuntimeException("Updating user " + user.getUserId() + " failed");
+            // 3. Verify that exactly one row was updated
+            if (affectedRows != 1) {
+                throw new IllegalStateException(
+                        "Expected to update exactly one user, but updated "
+                                + affectedRows + " rows. User ID: " + userId
+                );
             }
 
         } catch (SQLException e) {
-            throw new RuntimeException("Unable to update user " + user.getUserId(), e);
+            throw new RuntimeException(
+                    "Database error while updating user " + userId, e
+            );
         }
 
-        return user;
+        // 4. Retrieve the persisted record from MySQL
+        return findById(userId)
+                .orElseThrow(() -> new IllegalStateException(
+                        "User " + userId
+                                + " could not be retrieved after update!"
+                ));
     }
 
 

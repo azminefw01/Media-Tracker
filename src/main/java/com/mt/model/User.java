@@ -1,9 +1,11 @@
+
 package com.mt.model;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class User {
+
     private Long userId;
     private String username;
     private String email;
@@ -11,24 +13,48 @@ public class User {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public User (String username, String email, String passwordHash) {
-        this.username = username;
-        this.email = email;
-        this.passwordHash = passwordHash;
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = LocalDateTime.now();
+    // Constructor for creating a new user
+    public User(String username, String email, String passwordHash) {
+        this.setUsername(username);
+        this.setEmail(email);
+        this.setPasswordHash(passwordHash);
+
+        LocalDateTime now = LocalDateTime.now();
+        this.createdAt = now;
+        this.updatedAt = now;
     }
 
-    public User (Long userId, String username, String email, String passwordHash, LocalDateTime createdAt, LocalDateTime updatedAt) {
-        this.userId = userId;
-        this.username = Objects.requireNonNull(username, "Username cannot be null");
-        this.email = Objects.requireNonNull(email, "Email cannot be null");
-        this.passwordHash = Objects.requireNonNull(passwordHash, "Passowrd cannot be null");
-        //this.createdAt = createdAt != null ? createdAt : LocalDateTime.now();
-        //this.updatedAt = updatedAt != null ? updatedAt : LocalDateTime.now();
-        this.createdAt = Objects.requireNonNull(createdAt, "CreatedAt cannot be null");
-        this.updatedAt = Objects.requireNonNull(updatedAt,  "UpdatedAt cannot be null");
+    // Constructor for reconstructing a user from MySQL
+    public User(Long userId, String username, String email,
+                String passwordHash, LocalDateTime createdAt,
+                LocalDateTime updatedAt) {
+
+        this.userId = Objects.requireNonNull(
+                userId, "User ID cannot be null"
+        );
+
+        this.username = Objects.requireNonNull(
+                username, "Username cannot be null"
+        );
+
+        this.email = Objects.requireNonNull(
+                email, "Email cannot be null"
+        );
+
+        this.passwordHash = Objects.requireNonNull(
+                passwordHash, "Password hash cannot be null"
+        );
+
+        this.createdAt = Objects.requireNonNull(
+                createdAt, "CreatedAt cannot be null"
+        );
+
+        this.updatedAt = Objects.requireNonNull(
+                updatedAt, "UpdatedAt cannot be null"
+        );
     }
+
+    // Getters and setters
 
     public Long getUserId() {
         return userId;
@@ -43,6 +69,7 @@ public class User {
     }
 
     public void setUsername(String username) {
+        validateUsername(username);
         this.username = username;
     }
 
@@ -51,6 +78,7 @@ public class User {
     }
 
     public void setEmail(String email) {
+        validateEmail(email);
         this.email = email;
     }
 
@@ -59,35 +87,85 @@ public class User {
     }
 
     public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
+        this.passwordHash = Objects.requireNonNull(
+                passwordHash, "Password hash cannot be null"
+        );
     }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-//    public void setCreatedAt(LocalDateTime createdAt) {
-//        this.createdAt = createdAt;
-//    }
-
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
+        this.updatedAt = Objects.requireNonNull(
+                updatedAt, "UpdatedAt cannot be null"
+        );
     }
+
+    // Username validation
+
+    private void validateUsername(String username) {
+        if (username == null) {
+            throw new IllegalArgumentException(
+                    "Username cannot be null!"
+            );
+        }
+
+        if (username.length() < 6) {
+            throw new IllegalArgumentException(
+                    "Username must be at least 6 characters long!"
+            );
+        }
+
+        if (!username.matches("^[A-Za-z0-9_]+$")) {
+            throw new IllegalArgumentException(
+                    "Username may contain only letters, numbers, and underscores!"
+            );
+        }
+    }
+
+    // Email validation
+
+    private void validateEmail(String email) {
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Email cannot be null or blank!"
+            );
+        }
+
+        if (!email.matches(
+                "^[A-Za-z0-9_+.-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$"
+        )) {
+            throw new IllegalArgumentException(
+                    "Please enter a valid email address!"
+            );
+        }
+    }
+
+    // Object identity
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        User user = (User) o;
-        return Objects.equals(userId, user.userId);
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof User user)) {
+            return false;
+        }
+
+        // Unsaved users have no persistent identity yet
+        return userId != null && userId.equals(user.userId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(userId);
+        // Stable across the transition from unsaved to persisted
+        return User.class.hashCode();
     }
 
     @Override
