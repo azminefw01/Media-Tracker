@@ -125,20 +125,33 @@ public class UserMedia {
     }
 
     public void resumeMedia() {
-        if (mediaStatus == MediaStatus.PAUSED || mediaStatus == MediaStatus.DROPPED || mediaStatus == MediaStatus.BACKLOG) {
-            this.mediaStatus = MediaStatus.IN_PROGRESS;
+
+        if (mediaStatus != MediaStatus.PAUSED &&
+                mediaStatus != MediaStatus.DROPPED &&
+                mediaStatus != MediaStatus.BACKLOG) {
+
+            throw new IllegalArgumentException(
+                    "Only PAUSED, DROPPED, or BACKLOG media can be resumed!"
+            );
         }
+
+        this.mediaStatus = MediaStatus.IN_PROGRESS;
     }
 
     public void completeMedia() {
+
         if (mediaStatus == MediaStatus.TODO) {
-            throw new IllegalArgumentException("Only started media can be completed!");
+            throw new IllegalArgumentException(
+                    "TODO media cannot be completed before being started!"
+            );
         }
 
-        if (mediaStatus !=  MediaStatus.COMPLETED) {
-            this.mediaStatus = MediaStatus.COMPLETED;
-            this.setCompletedAt(LocalDateTime.now());
+        if (mediaStatus == MediaStatus.COMPLETED) {
+            return;
         }
+
+        this.mediaStatus = MediaStatus.COMPLETED;
+        this.completedAt = LocalDateTime.now();
     }
 
     public boolean isComplete() {

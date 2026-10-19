@@ -17,37 +17,59 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
         this.connection = connection;
     }
 
+
     @Override
     public UserMedia save(Long userId, Long mediaId) {
-        String sql = """
-                INSERT INTO user_medias (user_id, media_id) VALUES (?, ?) 
-                """;
 
-        try (PreparedStatement st = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        if (userId == null || mediaId == null) {
+            throw new IllegalArgumentException(
+                    "User ID and Media ID cannot be null!"
+            );
+        }
+
+        String sql = """
+            INSERT INTO user_medias (user_id, media_id)
+            VALUES (?, ?)
+            """;
+
+        try (PreparedStatement st = connection.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
 
             st.setLong(1, userId);
-
             st.setLong(2, mediaId);
 
             int affectedRows = st.executeUpdate();
 
-            if (affectedRows == 0) {
-                throw new RuntimeException("No rows affected!");
+            if (affectedRows != 1) {
+                throw new IllegalStateException(
+                        "Expected to insert one UserMedia record, but inserted "
+                                + affectedRows
+                );
             }
+
+            Long generatedId;
 
             try (ResultSet rs = st.getGeneratedKeys()) {
-                if (rs.next()) {
-                    Long userMediaIdValue = rs.getLong(1);
-
-                    return findById(userMediaIdValue)
-                            .orElseThrow(() -> new RuntimeException("Unable to save the User Media integration. Failed to get keys!"));
-                } else {
-                    throw new RuntimeException("Unable to save the User Media integration. Failed to get keys!");
+                if (!rs.next()) {
+                    throw new IllegalStateException(
+                            "UserMedia was inserted, but no generated ID was returned!"
+                    );
                 }
+
+                generatedId = rs.getLong(1);
             }
 
+            return findById(generatedId)
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Inserted UserMedia record could not be retrieved!"
+                    ));
+
         } catch (SQLException e) {
-            throw new RuntimeException("Unable to save User Media! " + e.getMessage());
+            throw new RuntimeException(
+                    "Unable to save UserMedia for user ID "
+                            + userId + " and media ID " + mediaId,
+                    e
+            );
         }
     }
 
@@ -158,34 +180,52 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
 
     @Override
     public UserMedia update(UserMedia userMedia) {
+
+        if (userMedia == null || userMedia.getUserMediaId() == null) {
+            throw new IllegalArgumentException(
+                    "UserMedia and its ID cannot be null!"
+            );
+        }
+
+        if (userMedia.getMediaStatus() == null) {
+            throw new IllegalArgumentException(
+                    "Media status cannot be null!"
+            );
+        }
+
         String sql = """
-                UPDATE user_medias
-                SET user_id = ?, media_id = ?, media_status = ?, added_at = ?, completed_at = ? WHERE user_media_id = ?
-                """;
+            UPDATE user_medias
+            SET media_status = ?, completed_at = ?
+            WHERE user_media_id = ?
+            """;
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
-            st.setLong(1, userMedia.getUserId());
-            st.setLong(2, userMedia.getMediaId());
-            st.setString(3, userMedia.getMediaStatus().name());
 
-            st.setTimestamp(4, Timestamp.valueOf(userMedia.getAddedAt()));
+            st.setString(1, userMedia.getMediaStatus().name());
 
             if (userMedia.getCompletedAt() != null) {
-                st.setTimestamp(5, Timestamp.valueOf(userMedia.getCompletedAt()));
+                st.setTimestamp(2, Timestamp.valueOf(userMedia.getCompletedAt()));
             } else {
-                st.setNull(5, Types.TIMESTAMP);
+                st.setNull(2, Types.TIMESTAMP);
             }
 
-            st.setLong(6, userMedia.getUserMediaId());
+            st.setLong(3, userMedia.getUserMediaId());
 
             int affectedRows = st.executeUpdate();
 
-            if (affectedRows == 0) {
-                throw new RuntimeException("No rows affected!");
+            if (affectedRows != 1) {
+                throw new IllegalStateException(
+                        "Expected to update one UserMedia record, but updated "
+                                + affectedRows
+                );
             }
 
         } catch (SQLException e) {
-            throw new RuntimeException("Unable to update the User Media integration! " + e.getMessage());
+            throw new RuntimeException(
+                    "Unable to update UserMedia with ID "
+                            + userMedia.getUserMediaId(),
+                    e
+            );
         }
 
         return userMedia;
