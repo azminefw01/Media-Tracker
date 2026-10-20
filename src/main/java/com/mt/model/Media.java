@@ -13,8 +13,8 @@ public class Media {
 //    private Long userId;
 
     public Media(String title, MediaType mediaType) {
-        this.title = title;
-        this.mediaType = mediaType;
+        this.setTitle(title);
+        this.setMediaType(mediaType);
         this.insertedAt = LocalDateTime.now();
     }
 
@@ -38,6 +38,10 @@ public class Media {
     }
 
     public void setTitle(String title) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Title cannot be null or empty!");
+        }
+
         this.title = title;
     }
 
@@ -46,6 +50,10 @@ public class Media {
     }
 
     public void setMediaType(MediaType mediaType) {
+        if (mediaType == null) {
+            throw new IllegalArgumentException("Media type cannot be null!");
+        }
+
         this.mediaType = mediaType;
     }
 
@@ -59,14 +67,15 @@ public class Media {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Media media = (Media) o;
-        return mediaId == media.mediaId;
+        if (this == o) return true;
+        if (!(o instanceof Media media)) return false;
+
+        return mediaId != null && mediaId.equals(media.mediaId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(mediaId);
+        return getClass().hashCode();
     }
 
     @Override

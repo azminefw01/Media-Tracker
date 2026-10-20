@@ -162,32 +162,32 @@ public class JdbcMediaRepository implements MediaRepository {
 
     @Override
     public Media update(Media media) {
+
         String sql = """
-                UPDATE medias
-                SET title = ?, media_type = ?, inserted_at = ? WHERE media_id = ?
-                """;
+            UPDATE medias
+            SET title = ?, media_type = ?
+            WHERE media_id = ?
+            """;
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
 
             st.setString(1, media.getTitle());
-
             st.setString(2, media.getMediaType().name());
+            st.setLong(3, media.getMediaId());
 
-            st.setTimestamp(3, Timestamp.valueOf(media.getInsertedAt()));
+            int affectedRows = st.executeUpdate();
 
-            st.setLong(4, media.getMediaId());
-
-            int affectedRow = st.executeUpdate();
-
-            if (affectedRow == 0) {
-                throw new RuntimeException("No rows were affected!");
+            if (affectedRows == 0) {
+                throw new IllegalArgumentException(
+                        "Media record does not exist!"
+                );
             }
 
-        } catch (SQLException e) {
-            throw new RuntimeException("Unable to update media! " + e.getMessage());
-        }
+            return media;
 
-        return media;
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to update media!", e);
+        }
     }
 
 

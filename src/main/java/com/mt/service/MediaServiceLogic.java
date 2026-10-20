@@ -18,18 +18,17 @@ public class MediaServiceLogic implements MediaService {
 
     @Override
     public Media createMedia(String title, MediaType mediaType) {
-        if (title.isBlank() || mediaType == null) {
-            throw new IllegalArgumentException("Title and mediaType are required!");
-        }
-
-        if (mediaRepository.existsByTitleAndMediaType(title, mediaType)) {
-            throw new IllegalArgumentException("Media already exists!");
-        }
 
         Media media = new Media(title, mediaType);
 
-        return mediaRepository.save(media);
+        if (mediaRepository.existsByTitleAndMediaType(
+                media.getTitle(), media.getMediaType())) {
+            throw new IllegalArgumentException(
+                    "Media already exists!"
+            );
+        }
 
+        return mediaRepository.save(media);
     }
 
 
@@ -44,39 +43,29 @@ public class MediaServiceLogic implements MediaService {
 
     @Override
     public List<Media> findAllMedia() {
-        List<Media> mediaList = mediaRepository.findAll();
-
-        if (mediaList.isEmpty()) {
-            throw new IllegalArgumentException("No media found");
-        }
-
-        return mediaList;
+        return mediaRepository.findAll();
     }
 
     @Override
     public List<Media> findAllMediaByMediaType(MediaType mediaType) {
+
         if (mediaType == null) {
-            throw new IllegalArgumentException("Media type cannot be null!");
+            throw new IllegalArgumentException(
+                    "Media type cannot be null!"
+            );
         }
 
-        List<Media> mediaList = mediaRepository.findByMediaType(mediaType);
-
-        if (mediaList.isEmpty()) {
-            throw new IllegalArgumentException("No media found in the " + mediaType.name() + " category!");
-        }
-
-        return mediaList;
+        return mediaRepository.findByMediaType(mediaType);
     }
 
 
     @Override
     public Media updateMedia(Media media) {
-        if (media == null || media.getMediaId() == null) {
-            throw new IllegalArgumentException("Media ID cannot be null while updating");
-        }
 
-        if (!mediaRepository.existsById(media.getMediaId())) {
-            throw new IllegalArgumentException("Media with ID " + media.getMediaId() + " does not exist");
+        if (media == null || media.getMediaId() == null) {
+            throw new IllegalArgumentException(
+                    "Media and its ID cannot be null!"
+            );
         }
 
         return mediaRepository.update(media);
