@@ -116,12 +116,12 @@ public class JdbcMediaRepository implements MediaRepository {
 
     @Override
     public List<Media> findByTitle(String title) {
-        String sql = "SELECT * FROM medias WHERE title LIKE ?";
+        String sql = "SELECT * FROM medias WHERE LOWER(title) LIKE ?";
 
         List<Media> list = new ArrayList<>();
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
-            st.setString(1, title.toLowerCase());
+            st.setString(1, "%" + title.toLowerCase() + "%");
 
             try (ResultSet rs = st.executeQuery()) {
                 while(rs.next()) {
@@ -138,12 +138,12 @@ public class JdbcMediaRepository implements MediaRepository {
 
     @Override
     public List<Media> findByTitleAndMediaType(String title, MediaType mediaType) {
-        String sql = "SELECT * FROM medias WHERE title LIKE ? AND media_type = ?";
+        String sql = "SELECT * FROM medias WHERE LOWER(title) LIKE ? AND media_type = ?";
 
         List<Media> list = new ArrayList<>();
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
-            st.setString(1, title.toLowerCase());
+            st.setString(1, "%" + title.toLowerCase() + "%");
             st.setString(2, mediaType.name());
 
             try (ResultSet rs = st.executeQuery()) {

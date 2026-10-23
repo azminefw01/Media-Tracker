@@ -48,6 +48,10 @@ public class MediaController {
         return mediaService.deleteMediaByMedia(media);
     }
 
+    public List<Media> searchMediaByTitle(String title) {
+        return mediaService.searchMediaByTitle(title);
+    }
+
 //    public List<Media> findAllMediaByUser(Long userId) {
 //        return mediaServiceLogic.findAllMediaByUser(userId);
 //    }

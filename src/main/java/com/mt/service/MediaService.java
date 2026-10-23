@@ -42,6 +42,8 @@ public interface MediaService {
 
     Media changeMediaType(Media media, MediaType newMediaType);
 
+    List<Media> searchMediaByTitle(String title);
+
 
     //List<Media> findAllByMediaStatus(MediaStatus mediaStatus);
 

@@ -133,8 +133,30 @@ public class MediaServiceLogic implements MediaService {
         return updateMedia(media);
     }
 
+    @Override
+    public List<Media> searchMediaByTitle(String title) {
+        if (title == null) {
+            throw new IllegalArgumentException("Title cannot be null!");
+        }
 
-//        @Override
+        if (title.isBlank()) {
+            throw new IllegalArgumentException("Title cannot be blank!");
+        }
+
+        String normalizedTitle = title.trim().strip();
+
+        List<Media> mediaList = mediaRepository.findByTitle(normalizedTitle);
+
+        if (mediaList.isEmpty()) {
+            System.out.println("No media found with title: " + normalizedTitle);
+            System.out.println(mediaList);
+        }
+
+        return mediaList;
+    }
+
+
+    //        @Override
 //    public List<Media> findAllByMediaStatus(MediaStatus mediaStatus) {
 //        return mediaRepository.findByStatus(mediaStatus);
 //    }
