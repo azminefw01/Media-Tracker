@@ -44,6 +44,8 @@ public interface MediaService {
 
     List<Media> searchMediaByTitle(String title);
 
+    List<Media> searchMediaByTitleAndMediaType(String title, MediaType mediaType);
+
 
     //List<Media> findAllByMediaStatus(MediaStatus mediaStatus);
 

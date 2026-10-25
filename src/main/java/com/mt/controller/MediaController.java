@@ -52,6 +52,10 @@ public class MediaController {
         return mediaService.searchMediaByTitle(title);
     }
 
+    public List<Media> searchMediaByTitleAndMediaType(String title, MediaType mediaType) {
+        return mediaService.searchMediaByTitleAndMediaType(title, mediaType);
+    }
+
 //    public List<Media> findAllMediaByUser(Long userId) {
 //        return mediaServiceLogic.findAllMediaByUser(userId);
 //    }
