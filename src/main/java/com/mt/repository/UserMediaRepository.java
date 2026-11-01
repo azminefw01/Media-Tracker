@@ -1,9 +1,6 @@
 package com.mt.repository;
 
-import com.mt.model.Media;
-import com.mt.model.MediaStatus;
-import com.mt.model.User;
-import com.mt.model.UserMedia;
+import com.mt.model.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -25,7 +22,9 @@ public interface UserMediaRepository {
 
     List<UserMedia> findAllUserMedia();
 
-    List<UserMedia> findUserMediaByStatus(MediaStatus mediaStatus);
+    List<UserMedia> findUserMediaByUserIdAndStatus(Long userId, MediaStatus mediaStatus);
+
+    List<UserMedia> findUserMediaByUserIdAndMediaType(Long userId, MediaType mediaType);
 
 
     // U

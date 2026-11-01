@@ -1,6 +1,7 @@
 package com.mt.controller;
 
 import com.mt.model.Media;
+import com.mt.model.MediaStatus;
 import com.mt.model.User;
 import com.mt.model.UserMedia;
 import com.mt.service.UserMediaService;
@@ -54,6 +55,10 @@ public class UserMediaController {
     public boolean existsById(Long userMediaId) {
         return userMediaService.existsById(userMediaId);
     };
+
+    public List<UserMedia> filterCurrentUserMediaByMediaStatus(MediaStatus mediaStatus) {
+        return userMediaService.filterCurrentUserMediaByStatus(mediaStatus);
+    }
 
 //    public UserMedia startMedia(Long userMediaId) {
 //        return userMediaService.startMedia(userMediaId);

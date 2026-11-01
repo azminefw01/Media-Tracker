@@ -1,8 +1,6 @@
 package com.mt.service;
 
-import com.mt.model.Media;
-import com.mt.model.User;
-import com.mt.model.UserMedia;
+import com.mt.model.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -44,6 +42,10 @@ public interface UserMediaService {
     boolean existsById(Long userId, Long mediaId);
 
     boolean existsById(Long userMediaId);
+
+    List<UserMedia> filterCurrentUserMediaByStatus(MediaStatus mediaStatus);
+
+    List<UserMedia> filterCurrentUserMediaByMediaType(MediaType mediaType);
 
 
     // Action methods

@@ -3,10 +3,7 @@ package com.mt.service;
 import com.mt.auth.AuthorizationException;
 import com.mt.auth.AuthorizationService;
 import com.mt.auth.UserSession;
-import com.mt.model.Media;
-import com.mt.model.MediaStatus;
-import com.mt.model.User;
-import com.mt.model.UserMedia;
+import com.mt.model.*;
 import com.mt.repository.JdbcUserMediaRepository;
 import com.mt.repository.UserMediaRepository;
 
@@ -283,6 +280,35 @@ public class UserMediaServiceLogic implements UserMediaService {
         return existing;
     }
 
+    @Override
+    public List<UserMedia> filterCurrentUserMediaByStatus(MediaStatus mediaStatus) {
+        if (mediaStatus == null) {
+            throw new IllegalArgumentException("Media Status can't be null!");
+        }
+
+        if (!userSession.isLoggedIn()) {
+            throw new AuthorizationException("No user is currently logged in!");
+        }
+
+        User currentUser = userSession.getCurrentUser();
+
+        return userMediaRepository.findUserMediaByUserIdAndStatus(currentUser.getUserId(), mediaStatus);
+    }
+
+    @Override
+    public List<UserMedia> filterCurrentUserMediaByMediaType(MediaType mediaType) {
+        if (mediaType == null) {
+            throw new IllegalArgumentException("Media Type can't be null!");
+        }
+
+        if (!userSession.isLoggedIn()) {
+            throw new AuthorizationException("No user is currently logged in!");
+        }
+
+        User currentUser = userSession.getCurrentUser();
+
+        return userMediaRepository.findUserMediaByUserIdAndMediaType(currentUser.getUserId(), mediaType);
+    }
 
     // Action methods
 
@@ -348,223 +374,5 @@ public class UserMediaServiceLogic implements UserMediaService {
 
         return updateUserMedia(authorized);
     }
-
-
-//    @Override
-//    public UserMedia startMedia(UserMedia userMedia) {
-//        if (userMedia == null || userMedia.getUserMediaId() == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        if (!userMediaRepository.existsById(userMedia.getUserMediaId())) {
-//            throw new IllegalArgumentException("The User-Media Id does not exist!");
-//        }
-//
-//        authorizationService.requireOwner(userMedia);
-//
-//        userMedia.startMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia pauseMedia(UserMedia userMedia) {
-//        if (userMedia == null || userMedia.getUserMediaId() == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        if (!userMediaRepository.existsById(userMedia.getUserMediaId())) {
-//            throw new IllegalArgumentException("The User-Media Id does not exist!");
-//        }
-//
-//        authorizationService.requireOwner(userMedia);
-//
-//        userMedia.pauseMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia dropMedia(UserMedia userMedia) {
-//        if (userMedia == null || userMedia.getUserMediaId() == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        if (!userMediaRepository.existsById(userMedia.getUserMediaId())) {
-//            throw new IllegalArgumentException("The User-Media Id does not exist!");
-//        }
-//
-//        authorizationService.requireOwner(userMedia);
-//
-//        userMedia.dropMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia resumeMedia(UserMedia userMedia) {
-//        if (userMedia == null || userMedia.getUserMediaId() == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        if (!userMediaRepository.existsById(userMedia.getUserMediaId())) {
-//            throw new IllegalArgumentException("The User-Media Id does not exist!");
-//        }
-//
-//        authorizationService.requireOwner(userMedia);
-//
-//        userMedia.resumeMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    public UserMedia completeMedia(UserMedia userMedia) {
-//        if (userMedia == null || userMedia.getUserMediaId() == null) {
-//            throw new IllegalArgumentException("User-Media doesn't exist!");
-//        }
-//
-//        if (!userMediaRepository.existsById(userMedia.getUserMediaId())) {
-//            throw new IllegalArgumentException("The User-Media Id does not exist!");
-//        }
-//
-//        authorizationService.requireOwner(userMedia);
-//
-//        userMedia.completeMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia replayMedia(UserMedia userMedia) {
-//        if (userMedia == null || userMedia.getUserMediaId() == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        if (!userMediaRepository.existsById(userMedia.getUserMediaId())) {
-//            throw new IllegalArgumentException("The User-Media Id does not exist!");
-//        }
-//
-//        authorizationService.requireOwner(userMedia);
-//
-//        userMedia.replayMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia backlogMedia(UserMedia userMedia) {
-//        if (userMedia == null || userMedia.getUserMediaId() == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        if (!userMediaRepository.existsById(userMedia.getUserMediaId())) {
-//            throw new IllegalArgumentException("The User-Media Id does not exist!");
-//        }
-//
-//        authorizationService.requireOwner(userMedia);
-//
-//        userMedia.backlogMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-
-
-//    @Override
-//    public UserMedia startMedia(Long userMediaId) {
-//        if (userMediaId == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        UserMedia userMedia = findUserMediaById(userMediaId)
-//                .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
-//
-//        userMedia.startMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia pauseMedia(Long userMediaId) {
-//        if (userMediaId == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        UserMedia userMedia = findUserMediaById(userMediaId)
-//                .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
-//
-//        userMedia.pauseMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia dropMedia(Long userMediaId) {
-//        if (userMediaId == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        UserMedia userMedia = findUserMediaById(userMediaId)
-//                .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
-//
-//        userMedia.dropMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia resumeMedia(Long userMediaId) {
-//        if (userMediaId == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        UserMedia userMedia = findUserMediaById(userMediaId)
-//                .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
-//
-//        userMedia.resumeMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia completeMedia(Long userMediaId) {
-//        if (userMediaId == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        UserMedia userMedia = findUserMediaById(userMediaId)
-//                .orElseThrow(() -> new IllegalArgumentException("User-Media doesn't exist!"));
-//
-//        userMedia.completeMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia replayMedia(Long userMediaId) {
-//        if (userMediaId == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        UserMedia userMedia = findUserMediaById(userMediaId)
-//                .orElseThrow(() -> new IllegalArgumentException("User-Media does not exist!"));
-//
-//        userMedia.replayMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
-//
-//    @Override
-//    public UserMedia backlogMedia(Long userMediaId) {
-//        if (userMediaId == null) {
-//            throw new IllegalArgumentException("User-Media Id can't be null!");
-//        }
-//
-//        UserMedia userMedia = findUserMediaById(userMediaId)
-//                .orElseThrow(() -> new IllegalArgumentException("User-Media does not exist!"));
-//
-//        userMedia.backlogMedia();
-//
-//        return updateUserMedia(userMedia);
-//    }
 
 }

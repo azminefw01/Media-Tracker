@@ -1,9 +1,6 @@
 package com.mt.repository;
 
-import com.mt.model.Media;
-import com.mt.model.MediaStatus;
-import com.mt.model.User;
-import com.mt.model.UserMedia;
+import com.mt.model.*;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -157,12 +154,13 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
     }
 
     @Override
-    public List<UserMedia> findUserMediaByStatus(MediaStatus mediaStatus) {
-        String sql = "SELECT * FROM user_medias WHERE media_status = ?";
+    public List<UserMedia> findUserMediaByUserIdAndStatus(Long userId, MediaStatus mediaStatus) {
+        String sql = "SELECT * FROM user_medias WHERE user_id =? AND media_status = ?";
         List<UserMedia> list = new ArrayList<>();
 
         try (PreparedStatement st = connection.prepareStatement(sql)) {
-            st.setString(1, mediaStatus.name());
+            st.setLong(1, userId);
+            st.setString(2, mediaStatus.name());
 
             try (ResultSet rs = st.executeQuery()) {
                 while (rs.next()) {
@@ -171,12 +169,38 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
             }
 
         } catch (SQLException e) {
-            throw new RuntimeException("Unable to find the User Media integrations by the status " + mediaStatus.toString() + e.getMessage());
+            throw new RuntimeException("Unable to find the User Media integrations by the status " + mediaStatus.name() + e.getMessage());
         }
 
         return list;
     }
 
+    @Override
+    public List<UserMedia> findUserMediaByUserIdAndMediaType(Long userId, MediaType mediaType) {
+        String sql =
+                """
+                SELECT um.* FROM user_medias AS um
+                INNER JOIN medias AS m ON um.media_id = m.media_id
+                WHERE user_id = ? AND media_type = ?;
+                """;
+        List<UserMedia> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, userId);
+            st.setString(2, mediaType.name());
+
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRowToUserMedia(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to find the User Media integrations by the type " + mediaType.name() + e.getMessage());
+        }
+
+        return list;
+    }
 
     @Override
     public UserMedia update(UserMedia userMedia) {

@@ -23,8 +23,8 @@
 //            UserService userService = new UserServiceLogic(userRepository, passwordHasher);
 //            MediaService mediaService = new MediaServiceLogic(mediaRepository);
 //
-//            User alice = userService.createUser("Alice", "alice@test.com", "MySecret123!");
-//            User bob = userService.createUser("Bob", "bob@test.com", "MySecret456!");
+//            User alice = userService.createUser("Alice1", "alice@test.com", "MySecret123!");
+//            User bob = userService.createUser("Bob123", "bob@test.com", "MySecret456!");
 //
 //            System.out.println("Created Users");
 //            System.out.println("Alice: " + alice);
@@ -34,12 +34,12 @@
 //
 //            System.out.println();
 //
-//            User aliceLoggedIn = authenticationService.login("Alice", "MySecret123!");
+//            User aliceLoggedIn = authenticationService.login("Alice1", "MySecret123!");
 //            UserSession aliceCurrentUser = new UserSession(aliceLoggedIn);
 //            AuthorizationService aliceAuthorized = new AuthorizationServiceLogic(aliceCurrentUser);
 //            UserMediaService aliceUMS = new UserMediaServiceLogic(userMediaRepository, aliceCurrentUser, aliceAuthorized);
 //
-//            User bobloggedIn = authenticationService.login("Bob", "MySecret456!");
+//            User bobloggedIn = authenticationService.login("Bob123", "MySecret456!");
 //            UserSession bobCurrentUser = new UserSession(bobloggedIn);
 //            AuthorizationService bobAuthorized = new AuthorizationServiceLogic(bobCurrentUser);
 //            UserMediaService bobUMS = new UserMediaServiceLogic(userMediaRepository, bobCurrentUser, bobAuthorized);
@@ -67,13 +67,13 @@
 //            }
 //
 //            System.out.println("Sub-Test 2: Alice creating a User-Meda for Bob's library");
-//            try {
-//                UserMedia bob1 = aliceUMS.createUserMedia(new UserMedia(bob.getUserId(), witcher.getMediaId()));
-//                System.out.println("[FAIL] Alice incorrectly created media for Bob's library");
-//            } catch (AuthorizationException e) {
-//                System.out.println("[SUCCESS] Alice could not create User-Media for Bob's library");
-//                System.out.println("Reason: " + e.getMessage());
-//            }
+////            try {
+////                UserMedia bob1 = aliceUMS.createUserMedia(new UserMedia(bob.getUserId(), witcher.getMediaId()));
+////                System.out.println("[FAIL] Alice incorrectly created media for Bob's library");
+////            } catch (AuthorizationException e) {
+////                System.out.println("[SUCCESS] Alice could not create User-Media for Bob's library");
+////                System.out.println("Reason: " + e.getMessage());
+////            }
 //
 //            System.out.println();
 //
