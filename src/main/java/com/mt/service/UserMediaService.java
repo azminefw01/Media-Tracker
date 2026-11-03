@@ -47,6 +47,12 @@ public interface UserMediaService {
 
     List<UserMedia> filterCurrentUserMediaByMediaType(MediaType mediaType);
 
+    List<UserMedia> searchAndFilterUserMedia(
+            String title,
+            MediaType mediaType,
+            MediaStatus mediaStatus
+    );
+
 
     // Action methods
 

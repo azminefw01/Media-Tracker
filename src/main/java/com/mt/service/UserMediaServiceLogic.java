@@ -310,6 +310,20 @@ public class UserMediaServiceLogic implements UserMediaService {
         return userMediaRepository.findUserMediaByUserIdAndMediaType(currentUser.getUserId(), mediaType);
     }
 
+    @Override
+    public List<UserMedia> searchAndFilterUserMedia(String title, MediaType mediaType, MediaStatus mediaStatus) {
+        if (!userSession.isLoggedIn()) {
+            throw new AuthorizationException("No user is currently logged in!");
+        }
+
+        String normalizedTitle = title == null || title.isBlank() ? null : title.strip();
+
+        User currentUser = userSession.getCurrentUser();
+
+        return userMediaRepository.searchAndFilterUserMedia(currentUser.getUserId(), normalizedTitle, mediaType, mediaStatus);
+    }
+
+
     // Action methods
 
     @Override

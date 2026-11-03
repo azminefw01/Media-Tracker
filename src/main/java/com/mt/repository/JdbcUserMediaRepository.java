@@ -203,6 +203,71 @@ public class JdbcUserMediaRepository implements UserMediaRepository {
     }
 
     @Override
+    public List<UserMedia> searchAndFilterUserMedia(Long userId, String title, MediaType mediaType, MediaStatus mediaStatus) {
+        String sql = """
+                SELECT um.* FROM user_medias AS um
+                INNER JOIN medias AS m ON um.media_id = m.media_id
+                WHERE um.user_id = ?
+                AND (? IS NULL OR LOWER(m.title) LIKE ?)
+                AND (? IS NULL OR m.media_type = ?)
+                AND (? IS NULL OR um.media_status = ?);
+                """;
+        List<UserMedia> list = new ArrayList<>();
+
+        try (PreparedStatement st = connection.prepareStatement(sql)) {
+            st.setLong(1, userId);
+
+            if (title != null) {
+                st.setString(2, title.toLowerCase());
+            } else {
+                st.setNull(2, Types.VARCHAR);
+            }
+
+            if (title != null) {
+                st.setString(3, "%" + title.toLowerCase() + "%");
+            } else {
+                st.setNull(3, Types.VARCHAR);
+            }
+
+            if (mediaType != null) {
+                st.setString(4, mediaType.name());
+            } else {
+                st.setNull(4, Types.VARCHAR);
+            }
+
+            if (mediaType != null) {
+                st.setString(5, mediaType.name());
+            } else {
+                st.setNull(5, Types.VARCHAR);
+            }
+
+            if (mediaStatus != null) {
+                st.setString(6, mediaStatus.name());
+            } else {
+                st.setNull(6, Types.VARCHAR);
+            }
+
+            if (mediaStatus != null) {
+                st.setString(7, mediaStatus.name());
+            } else {
+                st.setNull(7, Types.VARCHAR);
+            }
+
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRowToUserMedia(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to retrieve any User Media " + e.getMessage());
+        }
+
+        return list;
+    }
+
+
+    @Override
     public UserMedia update(UserMedia userMedia) {
 
         if (userMedia == null || userMedia.getUserMediaId() == null) {

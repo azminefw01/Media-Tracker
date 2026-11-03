@@ -2,6 +2,7 @@ package com.mt.features;
 
 import com.mt.auth.*;
 import com.mt.config.DatabaseConnection;
+import com.mt.controller.MediaController;
 import com.mt.model.*;
 import com.mt.repository.*;
 import com.mt.service.*;
@@ -400,15 +401,41 @@ public class FilteringTest {
 //            }
 
             System.out.println();
-            for(UserMedia um : aliceUMS.filterCurrentUserMediaByMediaType(MediaType.MOVIE)) {
-                System.out.println(um);
+            MediaController mediaController = new MediaController(mediaService);
+            for (Media m : mediaController.getAllMedia()) {
+                System.out.println(m);
+            }
+
+//            System.out.println();
+//            for(UserMedia um : aliceUMS.filterCurrentUserMediaByMediaType(MediaType.MOVIE)) {
+//                System.out.println(um);
+//            }
+
+
+            System.out.println();
+
+            aliceSession.logout();
+
+            try {
+                for (UserMedia um : aliceUMS.searchAndFilterUserMedia(" r", null, null)) {
+                    System.out.println(um);
+                }
+            } catch (Exception ex) {
+                System.out.println("No user logged in!");
+                System.out.println(ex.getMessage());
             }
 
 
             // Extra Authorization test
             System.out.println();
             System.out.println("Extra Authorization Test");
-            aliceUMS.pauseMedia(bobMovie3);
+            try {
+                aliceUMS.pauseMedia(bobMovie3);
+                System.out.println("[FAIL] Alice managed to modify this User-Media");
+            } catch (AuthorizationException e) {
+                System.out.println("[SUCCESS] Alice isn't authorized to modify this User-Media");
+                System.out.println(e.getMessage());
+            }
 
         } catch (Exception e) {
             e.printStackTrace();

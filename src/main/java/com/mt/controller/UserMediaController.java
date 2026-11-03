@@ -1,9 +1,6 @@
 package com.mt.controller;
 
-import com.mt.model.Media;
-import com.mt.model.MediaStatus;
-import com.mt.model.User;
-import com.mt.model.UserMedia;
+import com.mt.model.*;
 import com.mt.service.UserMediaService;
 
 import java.util.List;
@@ -60,31 +57,12 @@ public class UserMediaController {
         return userMediaService.filterCurrentUserMediaByStatus(mediaStatus);
     }
 
-//    public UserMedia startMedia(Long userMediaId) {
-//        return userMediaService.startMedia(userMediaId);
-//    };
-//
-//    public UserMedia pauseMedia(Long userMediaId) {
-//        return userMediaService.pauseMedia(userMediaId);
-//    };
-//
-//    public UserMedia dropMedia(Long userMediaId) {
-//        return userMediaService.dropMedia(userMediaId);
-//    };
-//
-//    public UserMedia resumeMedia(Long userMediaId) {
-//        return userMediaService.resumeMedia(userMediaId);
-//    };
-//
-//    public UserMedia completeMedia(Long userMediaId) {
-//        return userMediaService.completeMedia(userMediaId);
-//    };
-//
-//    public UserMedia replayMedia(Long userMediaId) {
-//        return userMediaService.replayMedia(userMediaId);
-//    };
-//
-//    public UserMedia backlogMedia(Long userMediaId) {
-//        return userMediaService.backlogMedia(userMediaId);
-//    };
+    public List<UserMedia> filterCurrentUserMediaByMediaType(MediaType mediaType) {
+        return userMediaService.filterCurrentUserMediaByMediaType(mediaType);
+    }
+
+    public List<UserMedia> searchAndFilterUserMedia(String title, MediaType mediaType, MediaStatus mediaStatus) {
+        return userMediaService.searchAndFilterUserMedia(title, mediaType, mediaStatus);
+    }
+
 }

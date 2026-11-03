@@ -26,6 +26,13 @@ public interface UserMediaRepository {
 
     List<UserMedia> findUserMediaByUserIdAndMediaType(Long userId, MediaType mediaType);
 
+    List<UserMedia> searchAndFilterUserMedia(
+            Long userId,
+            String title,
+            MediaType mediaType,
+            MediaStatus mediaStatus
+    );
+
 
     // U
 
