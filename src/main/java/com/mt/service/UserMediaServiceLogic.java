@@ -15,9 +15,6 @@ public class UserMediaServiceLogic implements UserMediaService {
     private UserSession userSession;
     private AuthorizationService authorizationService;
 
-//    public UserMediaServiceLogic(UserMediaRepository userMediaRepository) {
-//        this.userMediaRepository = userMediaRepository;
-//    }
 
     public UserMediaServiceLogic(UserMediaRepository userMediaRepository, UserSession userSession, AuthorizationService authorizationService) {
         this.userMediaRepository = userMediaRepository;
@@ -28,25 +25,6 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     // C
 
-//    @Override
-//    public UserMedia createUserMedia(UserMedia userMedia) {
-//        if (userMedia == null) {
-//            throw new IllegalArgumentException("UserMedia must not be null");
-//        }
-//
-//        if (userMedia.getUserId() == null || userMedia.getMediaId() == null) {
-//            throw new IllegalArgumentException("Media Id and User id can't be null!");
-//        }
-//
-//        authorizationService.requireOwner(userMedia);
-//
-//        if (userMediaRepository.existsById(userMedia.getUserId(), userMedia.getMediaId())) {
-//            throw new IllegalArgumentException("The Media is already in the User's library!");
-//        }
-//
-//        return userMediaRepository.save(userMedia.getUserId(), userMedia.getMediaId());
-//
-//    }
 
     @Override
     public UserMedia createUserMedia(Media media) {
@@ -88,6 +66,8 @@ public class UserMediaServiceLogic implements UserMediaService {
             );
         }
 
+        authorizationService.requireLogin();
+
         Optional<UserMedia> userMedia =
                 userMediaRepository.findById(userMediaId);
 
@@ -106,11 +86,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             );
         }
 
-        if (!userSession.isLoggedIn()) {
-            throw new AuthorizationException(
-                    "No user is currently logged in!"
-            );
-        }
+        authorizationService.requireLogin();
 
         if (!userId.equals(userSession.getCurrentUserId())) {
             throw new AuthorizationException(
@@ -142,11 +118,7 @@ public class UserMediaServiceLogic implements UserMediaService {
             );
         }
 
-        if (!userSession.isLoggedIn()) {
-            throw new AuthorizationException(
-                    "No user is currently logged in!"
-            );
-        }
+        authorizationService.requireLogin();
 
         if (!user.getUserId().equals(userSession.getCurrentUserId())) {
             throw new AuthorizationException(
@@ -161,14 +133,15 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     // U
 
-    @Override
-    public UserMedia updateUserMedia(UserMedia userMedia) {
+    private UserMedia updateUserMedia(UserMedia userMedia) {
 
         if (userMedia == null || userMedia.getUserMediaId() == null) {
             throw new IllegalArgumentException(
                     "UserMedia and its ID cannot be null!"
             );
         }
+
+        authorizationService.requireLogin();
 
         UserMedia existingUserMedia = userMediaRepository
                 .findById(userMedia.getUserMediaId())
@@ -196,12 +169,13 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public boolean deleteUserMedia(Long userMediaId) {
-
         if (userMediaId == null) {
             throw new IllegalArgumentException(
                     "UserMedia ID cannot be null!"
             );
         }
+
+        authorizationService.requireLogin();
 
         UserMedia userMedia = userMediaRepository
                 .findById(userMediaId)
@@ -216,12 +190,13 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public boolean deleteUserMedia(User user, Media media) {
-
         if (user == null || user.getUserId() == null) {
             throw new IllegalArgumentException(
                     "User and User ID cannot be null!"
             );
         }
+
+        authorizationService.requireLogin();
 
         if (media == null || media.getMediaId() == null) {
             throw new IllegalArgumentException(
@@ -243,6 +218,8 @@ public class UserMediaServiceLogic implements UserMediaService {
             throw new IllegalArgumentException("User Id or Media Id can't be null!");
         }
 
+        authorizationService.requireLogin();
+
         if (!userId.equals(userSession.getCurrentUserId())) {
             throw new AuthorizationException("You are not authorized to check this user's media library!");
         }
@@ -255,6 +232,8 @@ public class UserMediaServiceLogic implements UserMediaService {
         if (userMediaId == null) {
             throw new IllegalArgumentException("User-Media Id can't be null!");
         }
+
+        authorizationService.requireLogin();
 
         Optional<UserMedia> userMedia = userMediaRepository.findById(userMediaId);
 
@@ -328,6 +307,8 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public UserMedia startMedia(UserMedia userMedia) {
+        authorizationService.requireLogin();
+
         UserMedia authorized = getAuthorizedUserMedia(userMedia);
 
         authorized.startMedia();
@@ -337,6 +318,8 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public UserMedia pauseMedia(UserMedia userMedia) {
+        authorizationService.requireLogin();
+
         UserMedia authorized = getAuthorizedUserMedia(userMedia);
 
         authorized.pauseMedia();
@@ -346,6 +329,8 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public UserMedia dropMedia(UserMedia userMedia) {
+        authorizationService.requireLogin();
+
         UserMedia authorized = getAuthorizedUserMedia(userMedia);
 
         authorized.dropMedia();
@@ -355,6 +340,8 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public UserMedia resumeMedia(UserMedia userMedia) {
+        authorizationService.requireLogin();
+
         UserMedia authorized = getAuthorizedUserMedia(userMedia);
 
         authorized.resumeMedia();
@@ -364,6 +351,8 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public UserMedia completeMedia(UserMedia userMedia) {
+        authorizationService.requireLogin();
+
         UserMedia authorized = getAuthorizedUserMedia(userMedia);
 
         authorized.completeMedia();
@@ -373,6 +362,8 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public UserMedia replayMedia(UserMedia userMedia) {
+        authorizationService.requireLogin();
+
         UserMedia authorized = getAuthorizedUserMedia(userMedia);
 
         authorized.replayMedia();
@@ -382,6 +373,8 @@ public class UserMediaServiceLogic implements UserMediaService {
 
     @Override
     public UserMedia backlogMedia(UserMedia userMedia) {
+        authorizationService.requireLogin();
+
         UserMedia authorized = getAuthorizedUserMedia(userMedia);
 
         authorized.backlogMedia();

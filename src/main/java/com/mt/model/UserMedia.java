@@ -63,10 +63,6 @@ public class UserMedia {
         return addedAt;
     }
 
-//    public void setAddedAt(LocalDateTime addedAt) {
-//        this.addedAt = addedAt;
-//    }
-
     public LocalDateTime getCompletedAt() {
         return completedAt;
     }
@@ -101,53 +97,52 @@ public class UserMedia {
 
     public void startMedia() {
         if (mediaStatus != MediaStatus.TODO) {
-            throw new IllegalArgumentException("Only TODO Media can be started!");
+            throw new IllegalArgumentException(
+                    "Only TODO media can be started!"
+            );
         }
 
         this.mediaStatus = MediaStatus.IN_PROGRESS;
+        this.completedAt = null;
     }
 
     public void pauseMedia() {
         if (mediaStatus != MediaStatus.IN_PROGRESS) {
-            throw new IllegalArgumentException("Only IN_PROGRESS Media can be paused!");
+            throw new IllegalArgumentException(
+                    "Only IN_PROGRESS media can be paused!"
+            );
         }
 
         this.mediaStatus = MediaStatus.PAUSED;
     }
 
-    // Drop Media works by manual input from the user
     public void dropMedia() {
-        if (mediaStatus != MediaStatus.IN_PROGRESS && mediaStatus != MediaStatus.PAUSED && mediaStatus != MediaStatus.BACKLOG) {
-            throw new IllegalArgumentException("Only Media that have been started in some way can be dropped!");
+        if (mediaStatus != MediaStatus.IN_PROGRESS && mediaStatus != MediaStatus.PAUSED) {
+            throw new IllegalArgumentException(
+                    "Only IN_PROGRESS or PAUSED media can be dropped!"
+            );
         }
 
         this.mediaStatus = MediaStatus.DROPPED;
     }
 
     public void resumeMedia() {
-
-        if (mediaStatus != MediaStatus.PAUSED &&
-                mediaStatus != MediaStatus.DROPPED &&
-                mediaStatus != MediaStatus.BACKLOG) {
-
+        if (mediaStatus != MediaStatus.PAUSED
+                && mediaStatus != MediaStatus.DROPPED) {
             throw new IllegalArgumentException(
-                    "Only PAUSED, DROPPED, or BACKLOG media can be resumed!"
+                    "Only PAUSED or DROPPED media can be resumed!"
             );
         }
 
         this.mediaStatus = MediaStatus.IN_PROGRESS;
+        this.completedAt = null;
     }
 
     public void completeMedia() {
-
-        if (mediaStatus == MediaStatus.TODO) {
+        if (mediaStatus != MediaStatus.IN_PROGRESS) {
             throw new IllegalArgumentException(
-                    "TODO media cannot be completed before being started!"
+                    "Only IN_PROGRESS media can be completed!"
             );
-        }
-
-        if (mediaStatus == MediaStatus.COMPLETED) {
-            return;
         }
 
         this.mediaStatus = MediaStatus.COMPLETED;
@@ -160,11 +155,13 @@ public class UserMedia {
 
     public void replayMedia() {
         if (mediaStatus != MediaStatus.COMPLETED) {
-            throw new IllegalArgumentException("Only COMPLETED Media can be replayed!");
+            throw new IllegalArgumentException(
+                    "Only COMPLETED media can be replayed!"
+            );
         }
 
         this.mediaStatus = MediaStatus.IN_PROGRESS;
-        this.setCompletedAt(null);
+        this.completedAt = null;
     }
 
     // Backlog Media works automatically after not playing a certain amount of time

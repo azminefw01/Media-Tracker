@@ -22,7 +22,7 @@ public class AuhtorizationUserTest {
 
             AuthenticationService authenticationService = new AuthenticationServiceLogic(userRepository, passwordHasher);
 
-            UserService userServiceGuest = new UserServiceLogic(userRepository, passwordHasher);
+            UserService userServiceGuest = new UserServiceLogic(userRepository, passwordHasher,  userSession);
 
             User alice = userServiceGuest.createUser("Alice", "teste@test.com", "Secret123!");
             User bob = userServiceGuest.createUser("Bob", "test@test.com", "Secret456!");

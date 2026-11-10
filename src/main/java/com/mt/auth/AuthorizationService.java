@@ -12,4 +12,6 @@ public interface AuthorizationService {
     void requireOwner(UserMedia userMedia);
 
     void requireOwner(User user);
+
+    void requireLogin();
 }

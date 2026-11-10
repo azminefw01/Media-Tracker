@@ -1,5 +1,6 @@
 package com.mt.service;
 
+import com.mt.auth.AuthorizationService;
 import com.mt.model.Media;
 import com.mt.model.MediaType;
 import com.mt.model.MediaStatus;
@@ -9,15 +10,18 @@ import java.util.List;
 import java.util.Optional;
 
 public class MediaServiceLogic implements MediaService {
-    private MediaRepository mediaRepository;
+    private final MediaRepository mediaRepository;
+    private final AuthorizationService authorizationService;
 
-    public MediaServiceLogic(MediaRepository mediaRepository) {
+    public MediaServiceLogic(MediaRepository mediaRepository, AuthorizationService authorizationService) {
         this.mediaRepository = mediaRepository;
+        this.authorizationService = authorizationService;
     }
 
 
     @Override
     public Media createMedia(String title, MediaType mediaType) {
+        authorizationService.requireLogin();
 
         Media media = new Media(title, mediaType);
 
@@ -38,16 +42,21 @@ public class MediaServiceLogic implements MediaService {
             throw new IllegalArgumentException("Media Id cannot be null");
         }
 
+        authorizationService.requireLogin();
+
         return mediaRepository.findById(mediaId);
     }
 
     @Override
     public List<Media> findAllMedia() {
+        authorizationService.requireLogin();
+
         return mediaRepository.findAll();
     }
 
     @Override
     public List<Media> findAllMediaByMediaType(MediaType mediaType) {
+        authorizationService.requireLogin();
 
         if (mediaType == null) {
             throw new IllegalArgumentException(
@@ -59,8 +68,8 @@ public class MediaServiceLogic implements MediaService {
     }
 
 
-    @Override
-    public Media updateMedia(Media media) {
+    private Media updateMedia(Media media) {
+        authorizationService.requireLogin();
 
         if (media == null || media.getMediaId() == null) {
             throw new IllegalArgumentException(
@@ -72,8 +81,9 @@ public class MediaServiceLogic implements MediaService {
     }
 
 
-    @Override
-    public boolean deleteMediaById(Long mediaId) {
+    private boolean deleteMediaById(Long mediaId) {
+        authorizationService.requireLogin();
+
         if (mediaId == null) {
             throw new IllegalArgumentException("Media Id cannot be null!");
         }
@@ -85,8 +95,9 @@ public class MediaServiceLogic implements MediaService {
         return mediaRepository.deleteById(mediaId);
     }
 
-    @Override
-    public boolean deleteMediaByMedia(Media media) {
+    private boolean deleteMediaByMedia(Media media) {
+        authorizationService.requireLogin();
+
         if (media == null || media.getMediaId() == null) {
             throw new IllegalArgumentException("Invalid user!");
         }
@@ -99,13 +110,14 @@ public class MediaServiceLogic implements MediaService {
     }
 
 
-    @Override
-    public Media changeTitle(Media media, String newTitle) {
+    private Media changeTitle(Media media, String newTitle) {
+        authorizationService.requireLogin();
+
         if (media == null || media.getMediaId() == null) {
             throw new IllegalArgumentException("Media ID cannot be null while updating");
         }
 
-        if (newTitle.isBlank()) {
+        if (newTitle == null || newTitle.isBlank()) {
             throw new IllegalArgumentException("Title cannot be blank!");
         }
 
@@ -118,8 +130,9 @@ public class MediaServiceLogic implements MediaService {
         return updateMedia(media);
     }
 
-    @Override
-    public Media changeMediaType(Media media, MediaType newMediaType) {
+    private Media changeMediaType(Media media, MediaType newMediaType) {
+        authorizationService.requireLogin();
+
         if (media == null || media.getMediaId() == null) {
             throw new IllegalArgumentException("Media ID cannot be null while changing!");
         }
@@ -135,6 +148,8 @@ public class MediaServiceLogic implements MediaService {
 
     @Override
     public List<Media> searchMediaByTitle(String title) {
+        authorizationService.requireLogin();
+
         if (title == null) {
             throw new IllegalArgumentException("Title cannot be null!");
         }
@@ -157,6 +172,8 @@ public class MediaServiceLogic implements MediaService {
 
     @Override
     public List<Media> searchMediaByTitleAndMediaType(String title, MediaType mediaType) {
+        authorizationService.requireLogin();
+
         if (mediaType == null || title == null) {
             throw new IllegalArgumentException("Media type and title cannot be null!");
         }
@@ -176,29 +193,5 @@ public class MediaServiceLogic implements MediaService {
 
         return mediaList;
     }
-
-
-    //        @Override
-//    public List<Media> findAllByMediaStatus(MediaStatus mediaStatus) {
-//        return mediaRepository.findByStatus(mediaStatus);
-//    }
-//
-//    @Override
-//    public List<Media> findAllMediaByUser(Long userId) {
-//        if (userId == null) {
-//            throw new IllegalArgumentException("UserId cannot be null");
-//        } else {
-//            return mediaRepository.findMediaByUser(userId);
-//        }
-//    }
-//
-//    @Override
-//    public List<Media> findMediaByTypeAndStatus(MediaType mediaType, MediaStatus mediaStatus) {
-//        if (mediaType == null || mediaStatus == null) {
-//            throw new IllegalArgumentException("No media in type " + mediaType + " or in status " + mediaStatus);
-//        } else {
-//            return mediaRepository.findMediaByTypeAndStatus(mediaType, mediaStatus);
-//        }
-//    }
 
 }

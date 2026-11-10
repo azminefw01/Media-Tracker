@@ -17,10 +17,6 @@ public class UserMediaController {
         return userMediaService.createUserMedia(media);
     };
 
-    public UserMedia updateUserMedia(UserMedia userMedia) {
-        return userMediaService.updateUserMedia(userMedia);
-    };
-
     public Optional<UserMedia> findById(Long userMediaId) {
         return userMediaService.findUserMediaById(userMediaId);
     };
@@ -63,6 +59,34 @@ public class UserMediaController {
 
     public List<UserMedia> searchAndFilterUserMedia(String title, MediaType mediaType, MediaStatus mediaStatus) {
         return userMediaService.searchAndFilterUserMedia(title, mediaType, mediaStatus);
+    }
+
+    public UserMedia startMedia(UserMedia userMedia) {
+        return userMediaService.startMedia(userMedia);
+    }
+
+    public UserMedia pauseMedia(UserMedia userMedia) {
+        return userMediaService.pauseMedia(userMedia);
+    }
+
+    public UserMedia dropMedia(UserMedia userMedia) {
+        return userMediaService.dropMedia(userMedia);
+    }
+
+    public UserMedia resumeMedia(UserMedia userMedia) {
+        return userMediaService.resumeMedia(userMedia);
+    }
+
+    public UserMedia completeMedia(UserMedia userMedia) {
+        return userMediaService.completeMedia(userMedia);
+    }
+
+    public UserMedia replayMedia(UserMedia userMedia) {
+        return userMediaService.replayMedia(userMedia);
+    }
+
+    public UserMedia backlogMedia(UserMedia userMedia) {
+        return userMediaService.backlogMedia(userMedia);
     }
 
 }

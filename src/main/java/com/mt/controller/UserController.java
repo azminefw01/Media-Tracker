@@ -13,13 +13,9 @@ public class UserController {
         this.userService = userService;
     }
 
-    public User createUser(String username, String email, String passwordHash) {
-        return userService.createUser(username, email, passwordHash);
+    public User createUser(String username, String email, String password) {
+        return userService.createUser(username, email, password);
     }
-
-//    public User updateUser(User user) {
-//        return userService.updateCurrentUser(user);
-//    }
 
     public Optional<User> findUserById(Long userId) {
         return userService.findUserById(userId);
@@ -29,11 +25,20 @@ public class UserController {
         return userService.findAllUsers();
     }
 
-//    public boolean deleteUserById(Long userId) {
-//        return userService.deleteUserById(userId);
-//    }
+    public boolean  deleteCurrentUser() {
+        return userService.deleteCurrentUser();
+    }
 
-//    public boolean deleteByUser(User user) {
-//        return userService.deleteUserByUser(user);
-//    }
+    public User changeUsername(String newUsername) {
+        return userService.changeUsername(newUsername);
+    }
+
+    public User changeEmail(String newEmail) {
+        return userService.changeEmail(newEmail);
+    }
+
+    public User changePassword(String currentPassword, String newPassword) {
+        return userService.changePassword(currentPassword, newPassword);
+    }
+
 }

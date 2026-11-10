@@ -83,4 +83,11 @@ public class AuthorizationServiceLogic implements AuthorizationService {
             throw new AuthorizationException("You are not authorized to access this User-Media!");
         }
     }
+
+    @Override
+    public void requireLogin() {
+        if (!userSession.isLoggedIn()) {
+            throw new AuthorizationException("You must be logged in to do this function!");
+        }
+    }
 }

@@ -9,7 +9,7 @@ import java.util.Optional;
 public interface UserService {
 
     // C
-    User createUser (String username, String email, String passwordHash);
+    User createUser (String username, String email, String password);
 
 
     // R

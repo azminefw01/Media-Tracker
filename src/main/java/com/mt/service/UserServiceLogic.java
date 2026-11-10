@@ -17,10 +17,6 @@ public class UserServiceLogic implements UserService {
     private PasswordHasher passwordHasher;
     private UserSession userSession;
 
-    public UserServiceLogic(UserRepository userRepository, PasswordHasher passwordHasher) {
-        this.userRepository = userRepository;
-        this.passwordHasher = passwordHasher;
-    }
 
     public UserServiceLogic(UserRepository userRepository, PasswordHasher passwordHasher,  UserSession userSession) {
         this.userRepository = userRepository;
@@ -61,27 +57,16 @@ public class UserServiceLogic implements UserService {
 
     @Override
     public Optional<User> findUserById(Long userId) {
-        // Will turn this into an admin operation
-
-        if (userId == null) {
-            throw new IllegalArgumentException("UserId cannot be null!");
-        }
-
-        return userRepository.findById(userId);
+        throw new UnsupportedOperationException(
+                "Retrieving user accounts is reserved for administrators."
+        );
     }
 
     @Override
     public List<User> findAllUsers() {
-        // Will turn this into an admin operation
-
-        List<User> userList = userRepository.findAll();
-
-        if (userList.isEmpty()) {
-            System.out.println("No users found in the database!");
-            return userList;
-        }
-
-        return userList;
+        throw new UnsupportedOperationException(
+                "Retrieving all user accounts is reserved for administrators."
+        );
     }
 
 
@@ -127,25 +112,6 @@ public class UserServiceLogic implements UserService {
 
         return false;
     }
-
-//    @Override
-//    public boolean deleteUserByUser(User user) {
-//        // Will turn this into admin operation
-//
-//        if (user == null || user.getUserId() == null) {
-//            throw new IllegalArgumentException("Invalid user");
-//        }
-//
-//        if (!userRepository.existsById(user.getUserId())) {
-//            throw new IllegalArgumentException("Failed to delete user  " + user.getUsername());
-//        }
-//
-//        if (userSession.getCurrentUser() == null || userSession.getCurrentUserId() == null) {
-//            throw new AuthorizationException("No user is lopgged in!");
-//        }
-//
-//        return userRepository.deleteByUser(user);
-//    }
 
 
     // Action methods
