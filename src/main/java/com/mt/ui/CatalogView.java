@@ -37,6 +37,7 @@ public class CatalogView extends BorderPane {
     public CatalogView(
             MTApplication backend,
             ExecutorService executor,
+            Runnable onLibrary,
             Runnable onLogout) {
 
         this.backend = backend;
@@ -45,12 +46,12 @@ public class CatalogView extends BorderPane {
         getStyleClass().add("catalog-view");
         setPadding(new Insets(8));
 
-        setTop(buildHeader(onLogout));
+        setTop(buildHeader(onLibrary, onLogout));
         setCenter(buildCatalog());
         setBottom(buildCreationForm());
     }
 
-    private VBox buildHeader(Runnable onLogout) {
+    private VBox buildHeader(Runnable onLibrary, Runnable onLogout) {
         Label brand = new Label("MEDIA TRACKER");
         brand.getStyleClass().add("brand");
 
@@ -70,7 +71,13 @@ public class CatalogView extends BorderPane {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        HBox topRow = new HBox(16, brand, spacer, logout);
+        Button library = new Button("My library");
+        library.getStyleClass().add("secondary-button");
+        library.setOnAction(event -> onLibrary.run());
+
+        HBox topRow = new HBox(
+                16, brand, spacer, library, logout
+        );
         topRow.setAlignment(Pos.CENTER_LEFT);
 
         VBox header = new VBox(12, topRow, heading, description);

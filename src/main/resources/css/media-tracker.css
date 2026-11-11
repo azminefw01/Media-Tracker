@@ -266,3 +266,40 @@
 .scroll-bar .decrement-arrow {
     -fx-background-color: #b9c7d7;
 }
+
+.danger-button {
+    -fx-background-color: #633744;
+    -fx-text-fill: #fff1f2;
+}
+
+.danger-button:hover {
+    -fx-background-color: #814554;
+}
+
+.dialog-pane {
+    -fx-background-color: #1c293a;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+}
+
+.dialog-pane > .content.label {
+    -fx-text-fill: #dce5ef;
+}
+
+.dialog-pane:header .header-panel {
+    -fx-background-color: #243449;
+}
+
+.dialog-pane:header .header-panel .label {
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .button {
+    -fx-background-color: #30435a;
+    -fx-text-fill: #f1f5f9;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #3e5570;
+}

@@ -399,31 +399,48 @@ public class JavaFxLauncher extends Application {
         CatalogView catalog = new CatalogView(
                 backend,
                 backendExecutor,
-                () -> runBackend(
-                        () -> {
-                            backend.logout();
-                            return null;
-                        },
-                        () -> showLogin("You have been logged out."),
-                        error -> {
-                            error.printStackTrace();
-
-                            javafx.scene.control.Alert alert =
-                                    new javafx.scene.control.Alert(
-                                            javafx.scene.control.Alert.AlertType.ERROR
-                                    );
-
-                            alert.initOwner(root.getScene().getWindow());
-                            alert.setTitle("Logout failed");
-                            alert.setHeaderText("Unable to log out");
-                            alert.setContentText("Please try again.");
-                            alert.showAndWait();
-                        }
-                )
+                this::showLibrary,
+                this::logoutFromMainScreen
         );
 
         root.getChildren().setAll(catalog);
         catalog.refresh();
+    }
+
+    private void showLibrary() {
+        LibraryView library = new LibraryView(
+                backend,
+                backendExecutor,
+                this::showCatalog,
+                this::logoutFromMainScreen
+        );
+
+        root.getChildren().setAll(library);
+        library.refresh();
+    }
+
+    private void logoutFromMainScreen() {
+        runBackend(
+                () -> {
+                    backend.logout();
+                    return null;
+                },
+                () -> showLogin("You have been logged out."),
+                error -> {
+                    error.printStackTrace();
+
+                    javafx.scene.control.Alert alert =
+                            new javafx.scene.control.Alert(
+                                    javafx.scene.control.Alert.AlertType.ERROR
+                            );
+
+                    alert.initOwner(root.getScene().getWindow());
+                    alert.setTitle("Logout failed");
+                    alert.setHeaderText("Unable to log out");
+                    alert.setContentText("Please try again.");
+                    alert.showAndWait();
+                }
+        );
     }
 
     private void showStartupFailure(Throwable error) {

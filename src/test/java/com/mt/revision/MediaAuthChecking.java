@@ -34,7 +34,7 @@ public class MediaAuthChecking {
             UserController userController = new UserController(userService);
             UserMediaController userMediaController = new UserMediaController(userMediaService);
 
-            userController.createUser("alice123", "alice@test.com", "mysecret123");
+            userController.createUser("admin000", "admin@admin.com", "secretadmin000");
 
 //            try {
 //                mediaController.createMedia("Spider-Man", MediaType.MOVIE);
@@ -43,7 +43,7 @@ public class MediaAuthChecking {
 //                System.out.println("[PASS] Failed to create a media without logging in");
 //            }
 
-            currentUser.login(authenticationService.login("alice123", "mysecret123"));
+            currentUser.login(authenticationService.login("admin000", "secretadmin000"));
 
             try {
                 mediaController.createMedia("Spider-Man: Homecoming", MediaType.MOVIE);
@@ -123,7 +123,7 @@ public class MediaAuthChecking {
                 mediaController.createMedia("The Sandman", MediaType.COMICS);
                 mediaController.createMedia("Invincible", MediaType.COMICS);
                 mediaController.createMedia("The Walking Dead", MediaType.COMICS);
-                System.out.println("[PASS] Created a media by logging in");
+                System.out.println("[PASS] Created medias by logging in");
             } catch (AuthorizationException e) {
                 System.out.println("[FAIL] Failed to create a media without logging in");
             }
