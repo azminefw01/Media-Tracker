@@ -121,3 +121,13 @@
 .progress-indicator {
     -fx-progress-color: #65dfce;
 }
+
+.auth-scroll,
+.auth-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.auth-scroll {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}

@@ -176,6 +176,13 @@ public class JavaFxLauncher extends Application {
         );
         VBox.setMargin(passwordLabel, new Insets(10, 0, 0, 0));
 
+        Button register = new Button("Create an account");
+        register.getStyleClass().add("secondary-button");
+        register.setMaxWidth(Double.MAX_VALUE);
+        register.setOnAction(event -> showRegistration());
+
+        form.getChildren().add(register);
+
         VBox card = new VBox(18, brand, title, subtitle, form);
         card.getStyleClass().add("card");
         card.setMaxWidth(460);
@@ -183,6 +190,160 @@ public class JavaFxLauncher extends Application {
         VBox.setMargin(form, new Insets(12, 0, 0, 0));
 
         root.getChildren().setAll(card);
+        Platform.runLater(username::requestFocus);
+    }
+
+    private void showRegistration() {
+        Label brand = new Label("MEDIA TRACKER");
+        brand.getStyleClass().add("brand");
+
+        Label title = new Label("Create your account.");
+        title.getStyleClass().add("heading");
+        title.setWrapText(true);
+
+        Label subtitle = new Label(
+                "Start building your personal media library."
+        );
+        subtitle.getStyleClass().add("subtitle");
+        subtitle.setWrapText(true);
+
+        Label usernameLabel = new Label("Username");
+        usernameLabel.getStyleClass().add("field-label");
+
+        TextField username = new TextField();
+        username.setPromptText("Choose a username");
+        usernameLabel.setLabelFor(username);
+
+        Label emailLabel = new Label("Email");
+        emailLabel.getStyleClass().add("field-label");
+
+        TextField email = new TextField();
+        email.setPromptText("Enter your email");
+        emailLabel.setLabelFor(email);
+
+        Label passwordLabel = new Label("Password");
+        passwordLabel.getStyleClass().add("field-label");
+
+        PasswordField password = new PasswordField();
+        password.setPromptText("Choose a password");
+        passwordLabel.setLabelFor(password);
+
+        Label confirmationLabel = new Label("Confirm password");
+        confirmationLabel.getStyleClass().add("field-label");
+
+        PasswordField confirmation = new PasswordField();
+        confirmation.setPromptText("Enter your password again");
+        confirmationLabel.setLabelFor(confirmation);
+
+        Label feedback = new Label();
+        feedback.getStyleClass().add("feedback");
+        feedback.setWrapText(true);
+        feedback.setMinHeight(42);
+
+        Button createAccount = new Button("Create account");
+        createAccount.getStyleClass().add("primary-button");
+        createAccount.setMaxWidth(Double.MAX_VALUE);
+        createAccount.setDefaultButton(true);
+
+        createAccount.disableProperty().bind(
+                username.textProperty().isEmpty()
+                        .or(email.textProperty().isEmpty())
+                        .or(password.textProperty().isEmpty())
+                        .or(confirmation.textProperty().isEmpty())
+        );
+
+        createAccount.setOnAction(event -> {
+            String enteredUsername = username.getText();
+            String enteredEmail = email.getText();
+            String enteredPassword = password.getText();
+
+            if (enteredUsername.isBlank()
+                    || enteredEmail.isBlank()
+                    || enteredPassword.isBlank()) {
+                feedback.setText("Please complete every field.");
+                return;
+            }
+
+            if (!enteredPassword.equals(confirmation.getText())) {
+                feedback.setText("The passwords do not match.");
+                confirmation.clear();
+                confirmation.requestFocus();
+                return;
+            }
+
+            feedback.setText("Creating your account…");
+            createAccount.setText("Creating account…");
+
+            runBackend(
+                    () -> {
+                        backend.getUserController().createUser(
+                                enteredUsername,
+                                enteredEmail,
+                                enteredPassword
+                        );
+                        return null;
+                    },
+                    () -> {
+                        password.clear();
+                        confirmation.clear();
+                        showLogin("Account created. You can now sign in.");
+                    },
+                    error -> {
+                        password.clear();
+                        confirmation.clear();
+                        createAccount.setText("Create account");
+
+                        if (error instanceof IllegalArgumentException) {
+                            feedback.setText(error.getMessage());
+                        } else {
+                            error.printStackTrace();
+                            feedback.setText(
+                                    "We couldn't confirm account creation. "
+                                            + "Check your connection. If the account "
+                                            + "was saved, you can try signing in."
+                            );
+                        }
+                    }
+            );
+        });
+
+        Button back = new Button("Back to sign in");
+        back.getStyleClass().add("secondary-button");
+        back.setMaxWidth(Double.MAX_VALUE);
+        back.setOnAction(event -> {
+            password.clear();
+            confirmation.clear();
+            showLogin("");
+        });
+
+        VBox form = new VBox(
+                10,
+                usernameLabel, username,
+                emailLabel, email,
+                passwordLabel, password,
+                confirmationLabel, confirmation,
+                feedback, createAccount, back
+        );
+
+        VBox card = new VBox(18, brand, title, subtitle, form);
+        card.getStyleClass().add("card");
+        card.setMaxWidth(480);
+        card.setMaxHeight(VBox.USE_PREF_SIZE);
+
+        StackPane content = new StackPane(card);
+        content.setPadding(new Insets(12));
+
+        javafx.scene.control.ScrollPane scroll =
+                new javafx.scene.control.ScrollPane(content);
+
+        scroll.getStyleClass().add("auth-scroll");
+        scroll.setFitToWidth(true);
+        scroll.setFitToHeight(true);
+        scroll.setHbarPolicy(
+                javafx.scene.control.ScrollPane.ScrollBarPolicy.NEVER
+        );
+
+        root.getChildren().setAll(scroll);
         Platform.runLater(username::requestFocus);
     }
 
