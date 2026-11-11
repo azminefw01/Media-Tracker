@@ -13,7 +13,7 @@ public class DatabaseConnection {
         try {
             return DriverManager.getConnection(URL, USER, PASSWORD);
         } catch (SQLException e) {
-            throw new RuntimeException("Can't connect to database.", e);
+            throw new RuntimeException("FAILED TO CONNECT TO THE DATABASE!", e);
         }
     }
 
