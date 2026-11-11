@@ -40,7 +40,7 @@ public class JavaFxLauncher extends Application {
         root.getStyleClass().add("app-root");
         root.setPadding(new Insets(32));
 
-        Scene scene = new Scene(root, 1000, 700);
+        Scene scene = new Scene(root, 1200, 800);
 
         URL stylesheet = getClass().getResource("/css/media-tracker.css");
 
@@ -53,8 +53,8 @@ public class JavaFxLauncher extends Application {
         scene.getStylesheets().add(stylesheet.toExternalForm());
 
         stage.setTitle("Media Tracker");
-        stage.setMinWidth(560);
-        stage.setMinHeight(600);
+        stage.setMinWidth(900);
+        stage.setMinHeight(760);
         stage.setScene(scene);
 
         showLoading();
@@ -144,7 +144,7 @@ public class JavaFxLauncher extends Application {
                     },
                     () -> {
                         password.clear();
-                        showWelcome(enteredUsername);
+                        showCatalog();
                     },
                     error -> {
                         password.clear();
@@ -393,6 +393,37 @@ public class JavaFxLauncher extends Application {
         card.setMaxHeight(VBox.USE_PREF_SIZE);
 
         root.getChildren().setAll(card);
+    }
+
+    private void showCatalog() {
+        CatalogView catalog = new CatalogView(
+                backend,
+                backendExecutor,
+                () -> runBackend(
+                        () -> {
+                            backend.logout();
+                            return null;
+                        },
+                        () -> showLogin("You have been logged out."),
+                        error -> {
+                            error.printStackTrace();
+
+                            javafx.scene.control.Alert alert =
+                                    new javafx.scene.control.Alert(
+                                            javafx.scene.control.Alert.AlertType.ERROR
+                                    );
+
+                            alert.initOwner(root.getScene().getWindow());
+                            alert.setTitle("Logout failed");
+                            alert.setHeaderText("Unable to log out");
+                            alert.setContentText("Please try again.");
+                            alert.showAndWait();
+                        }
+                )
+        );
+
+        root.getChildren().setAll(catalog);
+        catalog.refresh();
     }
 
     private void showStartupFailure(Throwable error) {
