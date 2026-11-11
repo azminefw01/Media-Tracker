@@ -108,6 +108,14 @@ public class MTApplication {
         return userSession.isLoggedIn();
     }
 
+    public String getCurrentUsername() {
+        return userSession.getCurrentUserUsername();
+    }
+
+    public String getCurrentEmail() {
+        return userSession.getCurrentUserEmail();
+    }
+
     public void shutdown() {
         try {
             if (connection != null && !connection.isClosed()) {

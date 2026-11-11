@@ -65,6 +65,7 @@ public class LibraryView extends BorderPane {
             MTApplication backend,
             ExecutorService executor,
             Runnable onCatalog,
+            Runnable onAccount,
             Runnable onLogout) {
 
         this.backend = backend;
@@ -72,14 +73,17 @@ public class LibraryView extends BorderPane {
 
         setPadding(new Insets(8));
 
-        setTop(buildHeader(onCatalog, onLogout));
+        setTop(buildHeader(onCatalog, onAccount, onLogout));
         setCenter(buildContent());
 
         wireActions();
         updateButtons();
     }
 
-    private VBox buildHeader(Runnable onCatalog, Runnable onLogout) {
+    private VBox buildHeader(
+            Runnable onCatalog,
+            Runnable onAccount,
+            Runnable onLogout) {
         Label brand = new Label("MEDIA TRACKER");
         brand.getStyleClass().add("brand");
 
@@ -94,8 +98,12 @@ public class LibraryView extends BorderPane {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
+        Button account = new Button("Account");
+        account.getStyleClass().add("secondary-button");
+        account.setOnAction(event -> onAccount.run());
+
         HBox navigation = new HBox(
-                12, brand, spacer, catalog, logout
+                12, brand, spacer, catalog, account, logout
         );
         navigation.setAlignment(Pos.CENTER_LEFT);
 

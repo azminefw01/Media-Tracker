@@ -400,6 +400,7 @@ public class JavaFxLauncher extends Application {
                 backend,
                 backendExecutor,
                 this::showLibrary,
+                this::showAccount,
                 this::logoutFromMainScreen
         );
 
@@ -412,11 +413,28 @@ public class JavaFxLauncher extends Application {
                 backend,
                 backendExecutor,
                 this::showCatalog,
+                this::showAccount,
                 this::logoutFromMainScreen
         );
 
         root.getChildren().setAll(library);
         library.refresh();
+    }
+
+    private void showAccount() {
+        AccountView account = new AccountView(
+                backend,
+                backendExecutor,
+                this::showCatalog,
+                this::showLibrary,
+                this::logoutFromMainScreen,
+                () -> showLogin(
+                        "Your account and personal library have been deleted."
+                )
+        );
+
+        root.getChildren().setAll(account);
+        account.refresh();
     }
 
     private void logoutFromMainScreen() {
