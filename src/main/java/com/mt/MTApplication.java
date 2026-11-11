@@ -52,23 +52,34 @@ public class MTApplication {
 
         this.connection = connection;
 
-        this.userRepository = new JdbcUserRepository(connection);
-        this.mediaRepository = new JdbcMediaRepository(connection);
-        this.userMediaRepository = new JdbcUserMediaRepository(connection);
+        try {
+            this.userRepository = new JdbcUserRepository(connection);
+            this.mediaRepository = new JdbcMediaRepository(connection);
+            this.userMediaRepository = new JdbcUserMediaRepository(connection);
 
-        this.passwordHasher = new BCryptPasswordHasher();
-        this.authenticationService = new AuthenticationServiceLogic(userRepository, passwordHasher);
+            this.passwordHasher = new BCryptPasswordHasher();
+            this.authenticationService = new AuthenticationServiceLogic(userRepository, passwordHasher);
 
-        this.userSession = new UserSession();
-        this.authorizationService = new AuthorizationServiceLogic(userSession);
+            this.userSession = new UserSession();
+            this.authorizationService = new AuthorizationServiceLogic(userSession);
 
-        this.userService = new UserServiceLogic(userRepository, passwordHasher, userSession);
-        this.mediaService = new MediaServiceLogic(mediaRepository, authorizationService);
-        this.userMediaService = new UserMediaServiceLogic(userMediaRepository, userSession, authorizationService);
+            this.userService = new UserServiceLogic(userRepository, passwordHasher, userSession);
+            this.mediaService = new MediaServiceLogic(mediaRepository, authorizationService);
+            this.userMediaService = new UserMediaServiceLogic(userMediaRepository, userSession, authorizationService);
 
-        this.userController = new UserController(userService);
-        this.mediaController = new MediaController(mediaService);
-        this.userMediaController = new UserMediaController(userMediaService);
+            this.userController = new UserController(userService);
+            this.mediaController = new MediaController(mediaService);
+            this.userMediaController = new UserMediaController(userMediaService);
+
+        } catch (RuntimeException | Error failure) {
+            try {
+                connection.close();
+            } catch (SQLException closeFailure) {
+                failure.addSuppressed(closeFailure);
+            }
+
+            throw failure;
+        }
     }
 
     public UserController getUserController() {

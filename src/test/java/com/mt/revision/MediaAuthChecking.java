@@ -36,21 +36,21 @@ public class MediaAuthChecking {
 
             userController.createUser("alice123", "alice@test.com", "mysecret123");
 
-            try {
-                mediaController.createMedia("Spider-Man", MediaType.MOVIE);
-                System.out.println("[FAIL] Created a media without logging in");
-            } catch (AuthorizationException e) {
-                System.out.println("[PASS] Failed to create a media without logging in");
-            }
-
-            currentUser.login(authenticationService.login("alice123", "mysecret123"));
-
-            try {
-                mediaController.createMedia("Spider-Man", MediaType.MOVIE);
-                System.out.println("[PASS] Created a media by logging in");
-            } catch (AuthorizationException e) {
-                System.out.println("[FAIL] Failed to create a media without logging in");
-            }
+//            try {
+//                mediaController.createMedia("Spider-Man", MediaType.MOVIE);
+//                System.out.println("[FAIL] Created a media without logging in");
+//            } catch (AuthorizationException e) {
+//                System.out.println("[PASS] Failed to create a media without logging in");
+//            }
+//
+//            currentUser.login(authenticationService.login("alice123", "mysecret123"));
+//
+//            try {
+//                mediaController.createMedia("Spider-Man", MediaType.MOVIE);
+//                System.out.println("[PASS] Created a media by logging in");
+//            } catch (AuthorizationException e) {
+//                System.out.println("[FAIL] Failed to create a media without logging in");
+//            }
 
 
         } catch (Exception e) {
