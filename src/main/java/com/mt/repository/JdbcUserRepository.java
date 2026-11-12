@@ -138,8 +138,10 @@ public class JdbcUserRepository implements UserRepository {
     }
 
 
+
     @Override
     public User update(User user) {
+
         // 1. Validate the incoming object
         if (user == null) {
             throw new IllegalArgumentException("User cannot be null!");
@@ -153,6 +155,8 @@ public class JdbcUserRepository implements UserRepository {
             throw new IllegalArgumentException("Updated timestamp cannot be null!");
         }
 
+        Long userId = user.getUserId();
+
         String sql = """
             UPDATE users
             SET username = ?,
@@ -162,41 +166,113 @@ public class JdbcUserRepository implements UserRepository {
             WHERE user_id = ?
             """;
 
-        Long userId = user.getUserId();
-
-        // 2. Execute the database update
-        try (PreparedStatement st = connection.prepareStatement(sql)) {
-
-            st.setString(1, user.getUsername());
-            st.setString(2, user.getEmail());
-            st.setString(3, user.getPasswordHash());
-            st.setTimestamp(4,
-                    java.sql.Timestamp.valueOf(user.getUpdatedAt()));
-            st.setLong(5, userId);
-
-            int affectedRows = st.executeUpdate();
-
-            // 3. Verify that exactly one row was updated
-            if (affectedRows != 1) {
+        // 2. Check the current connection state
+        try {
+            if (!connection.getAutoCommit()) {
                 throw new IllegalStateException(
-                        "Expected to update exactly one user, but updated "
-                                + affectedRows + " rows. User ID: " + userId
+                        "Connection is already participating in a transaction!"
                 );
             }
 
+            // 3. Disable auto-commit
+            connection.setAutoCommit(false);
+
         } catch (SQLException e) {
+            closeConnection(e);
             throw new RuntimeException(
-                    "Database error while updating user " + userId, e
+                    "Could not start transaction for user " + userId, e
             );
         }
 
-        // 4. Retrieve the persisted record from MySQL
-        return findById(userId)
-                .orElseThrow(() -> new IllegalStateException(
-                        "User " + userId
-                                + " could not be retrieved after update!"
-                ));
+        User updatedUser;
+
+        try {
+
+            // 4. Execute the database update
+            try (PreparedStatement st = connection.prepareStatement(sql)) {
+
+                st.setString(1, user.getUsername());
+                st.setString(2, user.getEmail());
+                st.setString(3, user.getPasswordHash());
+                st.setTimestamp(4,
+                        java.sql.Timestamp.valueOf(user.getUpdatedAt()));
+                st.setLong(5, userId);
+
+                int affectedRows = st.executeUpdate();
+
+                if (affectedRows != 1) {
+                    throw new IllegalStateException(
+                            "Expected to update exactly one user, but updated "
+                                    + affectedRows + " rows. User ID: " + userId
+                    );
+                }
+            }
+
+            // 5. Retrieve the updated record
+            updatedUser = findById(userId)
+                    .orElseThrow(() -> new IllegalStateException(
+                            "User " + userId
+                                    + " could not be retrieved after update!"
+                    ));
+
+            // 6. Commit the transaction
+            connection.commit();
+
+        } catch (SQLException | RuntimeException failure) {
+
+            // Attempt rollback
+            boolean rollbackSucceeded = false;
+
+            try {
+                connection.rollback();
+                rollbackSucceeded = true;
+
+            } catch (SQLException rollbackFailure) {
+                failure.addSuppressed(rollbackFailure);
+                closeConnection(failure);
+            }
+
+            // Restore auto-commit only after successful rollback
+            if (rollbackSucceeded) {
+                try {
+                    connection.setAutoCommit(true);
+
+                } catch (SQLException restoreFailure) {
+                    failure.addSuppressed(restoreFailure);
+                    closeConnection(failure);
+                }
+            }
+
+            // Preserve the original failure
+            if (failure instanceof SQLException) {
+                throw new RuntimeException(
+                        "Database error while updating user " + userId,
+                        failure
+                );
+            }
+
+            throw (RuntimeException) failure;
+        }
+
+        // 7. Restore auto-commit after successful commit
+        // This is deliberately outside the rollback catch.
+        try {
+            connection.setAutoCommit(true);
+
+        } catch (SQLException restoreFailure) {
+            closeConnection(restoreFailure);
+
+            throw new RuntimeException(
+                    "User " + userId
+                            + " was updated and committed, but auto-commit "
+                            + "could not be restored.",
+                    restoreFailure
+            );
+        }
+
+        return updatedUser;
     }
+
 
 
     @Override
@@ -307,5 +383,15 @@ public class JdbcUserRepository implements UserRepository {
         );
 
         return user;
+    }
+
+    private void closeConnection(Throwable failure) {
+        try {
+            if (!connection.isClosed()) {
+                connection.close();
+            }
+        } catch (SQLException closeFailure) {
+            failure.addSuppressed(closeFailure);
+        }
     }
 }
