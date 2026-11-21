@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DatabaseConnection {
     private static final String URL = "jdbc:mysql://localhost:3306/media_tracker";
     private static final String USER = "root";
-    private static final String PASSWORD = "11051998";
+    private static final String PASSWORD = "Insert Your Database Server Password";
 
     public static Connection getConnection() {
         try {
