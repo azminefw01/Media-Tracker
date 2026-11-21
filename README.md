@@ -115,12 +115,29 @@ Clone or download this repository, then open a terminal in the project root cont
 
 The database schema is included in the project's resources folder. Run that SQL script in MySQL to initialize the application's database tables: `users`, `medias`, and `user_medias`.
 
-Configure the connection used by `DatabaseConnection.getConnection()` with your local database URL, username, and password.
+The application connects to MySQL using the following default settings:
 
-> **Setup documentation to finalize:** Add the database configuration file or environment-variable names used by the repository. The launch command below assumes the database has already been initialized and configured.
+- **Host:** `localhost`
+- **Port:** `3306`
+- **Database:** `media_tracker`
+- **Username:** `root`
+- **Password:** Retrieved from the `DB_PASSWORD` environment variable.
 
-Keep local database credentials out of version control.
+Before running the application, configure the `DB_PASSWORD` environment variable with your local MySQL password.
 
+**In IntelliJ IDEA:**
+
+1. Navigate to **Run → Edit Configurations...**
+2. Select your Java application or Maven `javafx:run` configuration.
+3. Under **Environment variables**, add:
+   ```
+   DB_PASSWORD=your_mysql_password
+   ```
+4. Apply the changes and run the application.
+
+> **Note:** If running the application through Maven's `javafx:run` goal, ensure that `DB_PASSWORD` is also configured in the Maven run configuration. Environment variables defined in the standard Java run configuration are not automatically shared with Maven.
+
+Keep local database credentials out of version control. Never commit actual passwords or configuration files containing sensitive information to the repository.
 ### 3. Compile
 
 ```bash
